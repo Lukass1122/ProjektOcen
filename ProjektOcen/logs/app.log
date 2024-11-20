@@ -1,0 +1,193 @@
+2024-11-20 13:25:39,281 [main] INFO  serwer.SerwerMain - Serwer uruchomiony na porcie 12345
+2024-11-20 13:26:17,265 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-20 13:26:42,092 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:26:42,096 [Thread-0] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:26:42,404 [Thread-0] WARN  serwer.ClientHandler - Nieudane logowanie dla użytkownika root
+2024-11-20 13:26:42,421 [AWT-EventQueue-0] WARN  klient.LoginFrame - Nieudane logowanie dla użytkownika root
+2024-11-20 13:26:45,641 [Thread-0] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:26:45,663 [Thread-0] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:26:56,080 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:26:56,081 [Thread-1] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:26:56,089 [Thread-1] WARN  serwer.ClientHandler - Nieudane logowanie dla użytkownika 
+2024-11-20 13:26:56,090 [AWT-EventQueue-0] WARN  klient.LoginFrame - Nieudane logowanie dla użytkownika 
+2024-11-20 13:26:58,205 [Thread-1] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:26:58,207 [Thread-1] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:27:23,026 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:27:23,028 [Thread-2] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:27:23,036 [Thread-2] WARN  serwer.ClientHandler - Nieudane logowanie dla użytkownika root
+2024-11-20 13:27:23,037 [AWT-EventQueue-0] WARN  klient.LoginFrame - Nieudane logowanie dla użytkownika root
+2024-11-20 13:27:24,403 [Thread-2] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:27:24,405 [Thread-2] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:28:34,078 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-20 13:28:51,436 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:28:51,439 [Thread-3] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:28:51,457 [Thread-3] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-20 13:28:51,463 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-20 13:28:51,468 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:28:51,470 [Thread-4] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:28:51,496 [Thread-4] ERROR serwer.ClientHandler - Błąd bazy danych podczas pobierania ocen: 
+java.sql.SQLException: Operation not allowed for a result set of type ResultSet.TYPE_FORWARD_ONLY.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.result.ResultSetImpl.last(ResultSetImpl.java:1788) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at serwer.ClientHandler.getGrades(ClientHandler.java:92) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:52) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:28:51,498 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-20 13:28:51,500 [Thread-4] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:28:51,500 [Thread-4] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:28:51,583 [Thread-3] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:28:51,584 [Thread-3] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:29:43,407 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-20 13:29:56,459 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:29:56,462 [Thread-5] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:29:56,481 [Thread-5] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-20 13:29:56,487 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-20 13:29:56,493 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:29:56,494 [Thread-6] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:29:56,502 [Thread-6] ERROR serwer.ClientHandler - Błąd bazy danych podczas pobierania ocen: 
+java.sql.SQLException: Operation not allowed for a result set of type ResultSet.TYPE_FORWARD_ONLY.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.result.ResultSetImpl.last(ResultSetImpl.java:1788) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at serwer.ClientHandler.getGrades(ClientHandler.java:92) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:52) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:29:56,503 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-20 13:29:56,505 [Thread-6] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:29:56,506 [Thread-6] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:29:56,570 [Thread-5] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:29:56,573 [Thread-5] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:36:08,405 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-20 13:36:49,856 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:36:49,858 [Thread-7] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:36:49,876 [Thread-7] INFO  serwer.ClientHandler - Użytkownik nauczyciel1 został pomyślnie uwierzytelniony.
+2024-11-20 13:36:49,881 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-20 13:36:49,887 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 13:36:49,888 [Thread-8] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 13:36:49,895 [Thread-8] ERROR serwer.ClientHandler - Błąd bazy danych podczas pobierania ocen: 
+java.sql.SQLException: Operation not allowed for a result set of type ResultSet.TYPE_FORWARD_ONLY.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.result.ResultSetImpl.last(ResultSetImpl.java:1788) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at serwer.ClientHandler.getGrades(ClientHandler.java:92) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:52) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:36:49,897 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-20 13:36:49,899 [Thread-8] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:36:49,901 [Thread-8] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 13:36:49,964 [Thread-7] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 13:36:49,966 [Thread-7] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 14:36:03,158 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-20 14:36:31,701 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 14:36:31,704 [Thread-9] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 14:36:31,721 [Thread-9] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-20 14:36:31,726 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-20 14:36:31,732 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-20 14:36:31,733 [Thread-10] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-20 14:36:31,740 [Thread-10] ERROR serwer.ClientHandler - Błąd bazy danych podczas pobierania ocen: 
+java.sql.SQLException: Operation not allowed for a result set of type ResultSet.TYPE_FORWARD_ONLY.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:114) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at com.mysql.cj.jdbc.result.ResultSetImpl.last(ResultSetImpl.java:1788) ~[mysql-connector-j-9.1.0.jar:9.1.0]
+	at serwer.ClientHandler.getGrades(ClientHandler.java:92) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:52) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 14:36:31,742 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-20 14:36:31,743 [Thread-10] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 14:36:31,745 [Thread-10] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 14:36:31,804 [Thread-9] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:44) ~[ProjektOcen/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:27) ~[ProjektOcen/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-20 14:36:31,805 [Thread-9] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-20 16:14:23,574 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
