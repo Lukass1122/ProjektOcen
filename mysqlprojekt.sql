@@ -23,3 +23,16 @@ INSERT INTO uzytkownicy (login, haslo, typ_uzytkownika) VALUES ('nauczyciel1', '
 CREATE USER 'app_user'@'localhost' IDENTIFIED BY 'baza_danych_sql1';
 GRANT ALL PRIVILEGES ON system_ocen.* TO 'app_user'@'localhost';
 FLUSH PRIVILEGES;
+INSERT INTO przedmioty (nazwa_przedmiotu) VALUES ('Matematyka');
+INSERT INTO przedmioty (nazwa_przedmiotu) VALUES ('Informatyka');
+
+-- Zakładamy, że 'student1' jest w bazie o id = 1 oraz przedmioty mają id = 1 i 2.
+INSERT INTO oceny (id_studenta, id_przedmiotu, ocena) VALUES (1, 1, 4.5);
+INSERT INTO oceny (id_studenta, id_przedmiotu, ocena) VALUES (1, 2, 5.0);
+
+SELECT * FROM przedmioty;
+SELECT * FROM oceny;
+SELECT u.login, p.nazwa_przedmiotu, o.ocena 
+FROM oceny o 
+JOIN przedmioty p ON o.id_przedmiotu = p.id 
+JOIN uzytkownicy u ON o.id_studenta = u.id;
