@@ -10,8 +10,6 @@ public class KlientMain {
     public static void main(String[] args) {
         logger.info("Aplikacja klienta została uruchomiona.");
 
-        SwingUtilities.invokeLater(() -> {
-            new LoginFrame();
-        });
+        SwingUtilities.invokeLater(LoginFrame::new);
     }
 }

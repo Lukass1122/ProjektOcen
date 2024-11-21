@@ -83,9 +83,9 @@ public class ClientHandler implements Runnable {
 
     private Object[][] getGrades(String username) {
         try (Connection conn = DatabaseConnection.getConnection()) {
-            String query = "SELECT p.nazwa_przedmiotu, o.ocena FROM oceny o JOIN przedmioty p ON o.id_przedmiotu = p.id JOIN uzytkownicy u ON o.id_studenta = u.id WHERE u.login = ?";
+            String query = "SELECT p.nazwa_przedmiotu, o.ocena FROM oceny o JOIN przedmioty p ON o.id_przedmiotu = p.id JOIN uzytkownicy u ON o.id_studenta = u.id WHERE u.login = 'student1'";
             PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setString(1, username);
+//            stmt.setString(1, username);
             ResultSet rs = stmt.executeQuery();
 
             // Konwersja wyników do tablicy
