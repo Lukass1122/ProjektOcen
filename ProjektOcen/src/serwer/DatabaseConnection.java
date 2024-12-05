@@ -9,16 +9,21 @@ import org.apache.logging.log4j.Logger;
 public class DatabaseConnection {
     private static final Logger logger = LogManager.getLogger(DatabaseConnection.class);
 
-    private static final String URL = "jdbc:mysql://localhost:3306/system_ocen?useSSL=false&serverTimezone=UTC";
-    private static final String USER = "root"; // Zmień na swoją nazwę użytkownika bazy danych
-    private static final String PASSWORD = "baza_danych_mysql1"; // Zmień na swoje hasło do bazy danych
+    // Stałe do łączenia się z bazą danych
+    private static final String URL = "jdbc:mysql://localhost:3306/system_ocen"; // Adres URL do bazy danych MySQL
+    private static final String USER = "app_user"; // Nazwa użytkownika bazy danych
+    private static final String PASSWORD = "baza_danych_sql1"; // Hasło do bazy danych
 
+    // Metoda do uzyskiwania połączenia z bazą danych
     public static Connection getConnection() {
         try {
-            return DriverManager.getConnection(URL, USER, PASSWORD);
+            // Próba połączenia z bazą danych
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            logger.info("Połączenie z bazą danych zostało ustanowione."); // Logowanie sukcesu połączenia
+            return connection; // Zwrócenie obiektu Connection
         } catch (SQLException e) {
-            logger.error("Nie udało się połączyć z bazą danych: ", e);
-            return null;
+            logger.error("Błąd podczas łączenia z bazą danych: ", e); // Logowanie błędu w przypadku nieudanego połączenia
+            return null; // Zwrócenie null, gdy nie uda się połączyć z bazą danych
         }
     }
 }
