@@ -1,0 +1,975 @@
+2024-11-21 16:21:38,796 [main] ERROR serwer.SerwerMain - Błąd serwera: 
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:565) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:554) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636) ~[?:?]
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:389) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:276) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:170) ~[?:?]
+	at serwer.SerwerMain.main(SerwerMain.java:14) [nowy/:?]
+2024-11-21 16:22:00,964 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:25:32,958 [main] ERROR serwer.SerwerMain - Błąd serwera: 
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:565) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:554) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636) ~[?:?]
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:389) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:276) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:170) ~[?:?]
+	at serwer.SerwerMain.main(SerwerMain.java:14) [nowy/:?]
+2024-11-21 16:25:42,538 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:28:53,016 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:30:00,661 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:33:49,497 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:35:26,673 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:35:36,651 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 16:35:36,672 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 16:51:51,744 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:52:03,310 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 16:52:03,329 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 16:55:20,942 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 16:55:29,755 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-21 16:55:29,772 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-21 19:32:55,699 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 19:33:07,266 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 19:33:07,284 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 19:51:04,438 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 19:51:16,283 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 19:51:16,303 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 19:51:31,947 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 19:51:43,877 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-21 19:51:43,896 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-21 19:52:19,697 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 19:52:33,895 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 19:52:33,915 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:00:25,842 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:00:36,471 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:00:36,488 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:00:36,490 [AWT-EventQueue-0] WARN  klient.GradesFrame - Brak ocen do wyświetlenia dla użytkownika: student1
+2024-11-21 20:09:02,590 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:09:11,649 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:09:11,673 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:09:11,673 [AWT-EventQueue-0] WARN  klient.GradesFrame - Brak ocen do wyświetlenia dla użytkownika: student1
+2024-11-21 20:14:42,755 [main] ERROR serwer.SerwerMain - Błąd serwera: 
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:565) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:554) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636) ~[?:?]
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:389) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:276) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:170) ~[?:?]
+	at serwer.SerwerMain.main(SerwerMain.java:14) [nowy/:?]
+2024-11-21 20:16:57,423 [main] ERROR serwer.SerwerMain - Błąd serwera: 
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:565) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:554) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636) ~[?:?]
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:389) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:276) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:170) ~[?:?]
+	at serwer.SerwerMain.main(SerwerMain.java:14) [nowy/:?]
+2024-11-21 20:17:04,273 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:17:13,320 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:17:13,339 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:17:13,341 [AWT-EventQueue-0] WARN  klient.GradesFrame - Brak ocen do wyświetlenia dla użytkownika: student1
+2024-11-21 20:17:23,016 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:17:33,770 [main] ERROR serwer.SerwerMain - Błąd serwera: 
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:565) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:554) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636) ~[?:?]
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:389) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:276) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:170) ~[?:?]
+	at serwer.SerwerMain.main(SerwerMain.java:14) [nowy/:?]
+2024-11-21 20:25:49,179 [main] ERROR serwer.SerwerMain - Błąd serwera: 
+java.net.BindException: Address already in use: bind
+	at java.base/sun.nio.ch.Net.bind0(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:565) ~[?:?]
+	at java.base/sun.nio.ch.Net.bind(Net.java:554) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.bind(NioSocketImpl.java:636) ~[?:?]
+	at java.base/java.net.ServerSocket.bind(ServerSocket.java:389) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:276) ~[?:?]
+	at java.base/java.net.ServerSocket.<init>(ServerSocket.java:170) ~[?:?]
+	at serwer.SerwerMain.main(SerwerMain.java:14) [nowy/:?]
+2024-11-21 20:34:08,956 [main] INFO  serwer.SerwerMain - Serwer uruchomiony na porcie 12345
+2024-11-21 20:34:21,002 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:34:37,550 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:34:37,566 [Thread-0] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:34:37,929 [Thread-0] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-21 20:34:37,960 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:34:37,967 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:34:37,969 [Thread-1] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:34:37,986 [Thread-1] INFO  serwer.ClientHandler - Pobrano 2 ocen dla użytkownika: student1
+2024-11-21 20:34:37,987 [Thread-1] INFO  serwer.ClientHandler - Wysyłanie ocen do klienta: student1
+2024-11-21 20:34:37,995 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:34:37,998 [AWT-EventQueue-0] INFO  klient.GradesFrame - Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-21 20:34:37,997 [Thread-1] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:34:38,014 [Thread-1] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:34:38,062 [Thread-0] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:34:38,064 [Thread-0] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:50:47,233 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:50:55,859 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:50:55,862 [Thread-2] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:50:55,882 [Thread-2] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-21 20:50:55,889 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:50:55,895 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:50:55,897 [Thread-3] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:50:55,905 [Thread-3] INFO  serwer.ClientHandler - Pobrano 2 ocen dla użytkownika: student1
+2024-11-21 20:50:55,906 [Thread-3] INFO  serwer.ClientHandler - Wysyłanie ocen do klienta: student1
+2024-11-21 20:50:55,909 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:50:55,911 [AWT-EventQueue-0] INFO  klient.GradesFrame - Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-21 20:50:55,911 [Thread-3] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:50:55,912 [Thread-3] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:50:55,977 [Thread-2] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:50:55,978 [Thread-2] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:51:40,316 [main] INFO  serwer.SerwerMain - Serwer uruchomiony na porcie 12345
+2024-11-21 20:51:46,805 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:51:55,023 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:51:55,036 [Thread-0] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:51:55,401 [Thread-0] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-21 20:51:55,420 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:51:55,427 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:51:55,427 [Thread-1] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:51:55,444 [Thread-1] INFO  serwer.ClientHandler - Pobrano 2 ocen dla użytkownika: student1
+2024-11-21 20:51:55,444 [Thread-1] INFO  serwer.ClientHandler - Wysyłanie ocen do klienta: student1
+2024-11-21 20:51:55,459 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:51:55,461 [AWT-EventQueue-0] INFO  klient.GradesFrame - Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-21 20:51:55,461 [Thread-1] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:51:55,480 [Thread-1] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:51:55,535 [Thread-0] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:51:55,536 [Thread-0] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:52:04,290 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:52:17,398 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:52:17,401 [Thread-2] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:52:17,419 [Thread-2] INFO  serwer.ClientHandler - Użytkownik nauczyciel1 został pomyślnie uwierzytelniony.
+2024-11-21 20:52:17,425 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-21 20:52:17,432 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:52:17,433 [Thread-3] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:52:17,444 [Thread-3] WARN  serwer.ClientHandler - Brak ocen do pobrania dla użytkownika: nauczyciel1
+2024-11-21 20:52:17,445 [Thread-3] INFO  serwer.ClientHandler - Wysyłanie ocen do klienta: nauczyciel1
+2024-11-21 20:52:17,446 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-21 20:52:17,448 [AWT-EventQueue-0] WARN  klient.GradesFrame - Brak ocen do wyświetlenia dla użytkownika: nauczyciel1
+2024-11-21 20:52:17,448 [Thread-3] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:52:17,449 [Thread-3] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:52:17,518 [Thread-2] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:52:17,519 [Thread-2] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:57:37,415 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 20:58:07,743 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:58:07,745 [Thread-4] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:58:07,761 [Thread-4] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-21 20:58:07,765 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 20:58:07,769 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 20:58:07,770 [Thread-5] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 20:58:07,776 [Thread-5] INFO  serwer.ClientHandler - Pobrano 2 ocen dla użytkownika: student1
+2024-11-21 20:58:07,777 [Thread-5] INFO  serwer.ClientHandler - Wysyłanie ocen do klienta: student1
+2024-11-21 20:58:07,779 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 20:58:07,781 [AWT-EventQueue-0] INFO  klient.GradesFrame - Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-21 20:58:07,780 [Thread-5] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:58:07,781 [Thread-5] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 20:58:07,833 [Thread-4] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 20:58:07,835 [Thread-4] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 21:58:36,273 [main] INFO  klient.KlientMain - Aplikacja klienta została uruchomiona.
+2024-11-21 21:58:51,618 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 21:58:51,618 [Thread-6] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 21:58:51,643 [Thread-6] INFO  serwer.ClientHandler - Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-21 21:58:51,648 [AWT-EventQueue-0] INFO  klient.LoginFrame - Użytkownik student1 zalogowany pomyślnie.
+2024-11-21 21:58:51,657 [main] INFO  serwer.SerwerMain - Nowe połączenie od /127.0.0.1
+2024-11-21 21:58:51,657 [Thread-7] INFO  serwer.ClientHandler - Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-21 21:58:51,666 [Thread-7] INFO  serwer.ClientHandler - Pobrano 2 ocen dla użytkownika: student1
+2024-11-21 21:58:51,666 [Thread-7] INFO  serwer.ClientHandler - Wysyłanie ocen do klienta: student1
+2024-11-21 21:58:51,674 [AWT-EventQueue-0] INFO  klient.GradesFrame - Pobrano oceny dla użytkownika: student1
+2024-11-21 21:58:51,674 [AWT-EventQueue-0] INFO  klient.GradesFrame - Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-21 21:58:51,674 [Thread-7] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 21:58:51,674 [Thread-7] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-21 21:58:51,738 [Thread-6] ERROR serwer.ClientHandler - Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:45) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:28) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-21 21:58:51,746 [Thread-6] INFO  serwer.ClientHandler - Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 10:58:49,014 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-11-23 10:58:59,956 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-11-23 10:59:17,427 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 10:59:17,431 INFO s.ClientHandler [Thread-0] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 10:59:18,188 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 10:59:18,231 INFO s.ClientHandler [Thread-0] Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-23 10:59:18,242 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-11-23 10:59:18,248 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 10:59:18,249 INFO s.ClientHandler [Thread-1] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 10:59:18,289 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 10:59:18,296 INFO s.ClientHandler [Thread-1] Pobrano 2 ocen dla użytkownika: student1
+2024-11-23 10:59:18,300 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: student1
+2024-11-23 10:59:18,302 INFO k.GradesFrame [AWT-EventQueue-0] Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-23 10:59:18,302 ERROR s.ClientHandler [Thread-1] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 10:59:18,330 INFO s.ClientHandler [Thread-1] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 10:59:18,384 ERROR s.ClientHandler [Thread-0] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 10:59:18,386 INFO s.ClientHandler [Thread-0] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 10:59:43,445 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-11-23 10:59:51,209 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 10:59:51,212 INFO s.ClientHandler [Thread-2] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 10:59:51,254 INFO s.DatabaseConnection [Thread-2] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 10:59:51,257 WARN s.ClientHandler [Thread-2] Nieudane logowanie dla użytkownika nauczyciel1
+2024-11-23 10:59:51,261 WARN k.LoginFrame [AWT-EventQueue-0] Nieudane logowanie dla użytkownika nauczyciel1
+2024-11-23 10:59:52,804 ERROR s.ClientHandler [Thread-2] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 10:59:52,805 INFO s.ClientHandler [Thread-2] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 10:59:55,305 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 10:59:55,306 INFO s.ClientHandler [Thread-3] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 10:59:55,331 INFO s.DatabaseConnection [Thread-3] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 10:59:55,340 INFO s.ClientHandler [Thread-3] Użytkownik nauczyciel1 został pomyślnie uwierzytelniony.
+2024-11-23 10:59:55,345 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-23 10:59:55,351 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 10:59:55,352 INFO s.ClientHandler [Thread-4] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 10:59:55,374 INFO s.DatabaseConnection [Thread-4] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 10:59:55,379 WARN s.ClientHandler [Thread-4] Brak ocen do pobrania dla użytkownika: nauczyciel1
+2024-11-23 10:59:55,381 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-23 10:59:55,382 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: nauczyciel1
+2024-11-23 10:59:55,382 ERROR s.ClientHandler [Thread-4] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 10:59:55,383 INFO s.ClientHandler [Thread-4] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 10:59:55,443 ERROR s.ClientHandler [Thread-3] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 10:59:55,444 INFO s.ClientHandler [Thread-3] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 11:04:51,908 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-11-23 11:04:59,513 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-11-23 11:05:15,491 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 11:05:15,509 INFO s.ClientHandler [Thread-0] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 11:05:16,291 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 11:05:16,333 INFO s.ClientHandler [Thread-0] Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-23 11:05:16,351 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-11-23 11:05:16,358 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 11:05:16,359 INFO s.ClientHandler [Thread-1] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 11:05:16,401 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 11:05:16,413 INFO s.ClientHandler [Thread-1] Pobrano 2 ocen dla użytkownika: student1
+2024-11-23 11:05:16,423 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: student1
+2024-11-23 11:05:16,425 INFO k.GradesFrame [AWT-EventQueue-0] Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-23 11:05:16,424 ERROR s.ClientHandler [Thread-1] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 11:05:16,443 INFO s.ClientHandler [Thread-1] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 11:05:16,495 ERROR s.ClientHandler [Thread-0] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 11:05:16,497 INFO s.ClientHandler [Thread-0] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 11:05:26,824 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-11-23 11:05:42,291 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 11:05:42,291 INFO s.ClientHandler [Thread-2] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 11:05:42,331 INFO s.DatabaseConnection [Thread-2] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 11:05:42,333 INFO s.ClientHandler [Thread-2] Użytkownik nauczyciel1 został pomyślnie uwierzytelniony.
+2024-11-23 11:05:42,340 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-23 11:05:42,348 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 11:05:42,348 INFO s.ClientHandler [Thread-3] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 11:05:42,372 INFO s.DatabaseConnection [Thread-3] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 11:05:42,377 WARN s.ClientHandler [Thread-3] Brak ocen do pobrania dla użytkownika: nauczyciel1
+2024-11-23 11:05:42,380 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-23 11:05:42,380 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: nauczyciel1
+2024-11-23 11:05:42,380 ERROR s.ClientHandler [Thread-3] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 11:05:42,380 INFO s.ClientHandler [Thread-3] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 11:05:42,449 ERROR s.ClientHandler [Thread-2] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 11:05:42,449 INFO s.ClientHandler [Thread-2] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 13:33:30,610 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-11-23 13:33:51,500 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-11-23 13:34:46,061 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 13:34:46,077 INFO s.ClientHandler [Thread-0] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 13:34:46,796 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 13:34:46,839 INFO s.ClientHandler [Thread-0] Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-11-23 13:34:46,858 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-11-23 13:34:46,866 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 13:34:46,868 INFO s.ClientHandler [Thread-1] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 13:34:46,906 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 13:34:46,916 INFO s.ClientHandler [Thread-1] Pobrano 2 ocen dla użytkownika: student1
+2024-11-23 13:34:46,919 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: student1
+2024-11-23 13:34:46,919 INFO k.GradesFrame [AWT-EventQueue-0] Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-11-23 13:34:46,919 ERROR s.ClientHandler [Thread-1] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 13:34:46,940 INFO s.ClientHandler [Thread-1] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 13:34:46,986 ERROR s.ClientHandler [Thread-0] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 13:34:46,989 INFO s.ClientHandler [Thread-0] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 13:35:13,432 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-11-23 13:35:23,188 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 13:35:23,188 INFO s.ClientHandler [Thread-2] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 13:35:23,229 INFO s.DatabaseConnection [Thread-2] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 13:35:23,232 WARN s.ClientHandler [Thread-2] Nieudane logowanie dla użytkownika nauczyciel1
+2024-11-23 13:35:23,233 WARN k.LoginFrame [AWT-EventQueue-0] Nieudane logowanie dla użytkownika nauczyciel1
+2024-11-23 13:35:24,481 ERROR s.ClientHandler [Thread-2] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 13:35:24,483 INFO s.ClientHandler [Thread-2] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 13:35:29,223 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 13:35:29,224 INFO s.ClientHandler [Thread-3] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 13:35:29,252 INFO s.DatabaseConnection [Thread-3] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 13:35:29,255 INFO s.ClientHandler [Thread-3] Użytkownik nauczyciel1 został pomyślnie uwierzytelniony.
+2024-11-23 13:35:29,260 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-11-23 13:35:29,268 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-11-23 13:35:29,270 INFO s.ClientHandler [Thread-4] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-11-23 13:35:29,294 INFO s.DatabaseConnection [Thread-4] Połączenie z bazą danych zostało ustanowione.
+2024-11-23 13:35:29,297 WARN s.ClientHandler [Thread-4] Brak ocen do pobrania dla użytkownika: nauczyciel1
+2024-11-23 13:35:29,300 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: nauczyciel1
+2024-11-23 13:35:29,301 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: nauczyciel1
+2024-11-23 13:35:29,301 ERROR s.ClientHandler [Thread-4] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 13:35:29,303 INFO s.ClientHandler [Thread-4] Zakończono połączenie z klientem: /127.0.0.1
+2024-11-23 13:35:29,367 ERROR s.ClientHandler [Thread-3] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-11-23 13:35:29,369 INFO s.ClientHandler [Thread-3] Zakończono połączenie z klientem: /127.0.0.1
+2024-12-04 18:08:27,339 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 18:08:37,049 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 18:08:46,873 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 18:08:46,877 INFO s.ClientHandler [Thread-0] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-12-04 18:08:47,322 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 18:08:47,349 INFO s.ClientHandler [Thread-0] Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-12-04 18:08:47,357 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 18:08:47,361 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 18:08:47,362 INFO s.ClientHandler [Thread-1] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-12-04 18:08:47,384 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 18:08:47,387 INFO s.ClientHandler [Thread-1] Pobrano 2 ocen dla użytkownika: student1
+2024-12-04 18:08:47,390 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: student1
+2024-12-04 18:08:47,392 INFO k.GradesFrame [AWT-EventQueue-0] Oceny do wyświetlenia: [[Matematyka, 4.5], [Informatyka, 5.0]]
+2024-12-04 18:08:47,391 ERROR s.ClientHandler [Thread-1] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 18:08:47,407 INFO s.ClientHandler [Thread-1] Zakończono połączenie z klientem: /127.0.0.1
+2024-12-04 18:08:47,436 ERROR s.ClientHandler [Thread-0] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 18:08:47,437 INFO s.ClientHandler [Thread-0] Zakończono połączenie z klientem: /127.0.0.1
+2024-12-04 19:17:42,572 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:17:51,731 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:17:58,781 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:17:59,413 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:18:02,597 ERROR s.ClientHandler [Thread-0] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:18:09,126 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:18:09,175 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:18:09,226 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-12-04 19:18:09,231 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:18:09,256 INFO s.DatabaseConnection [Thread-2] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:18:09,270 ERROR s.ClientHandler [Thread-2] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:18:09,336 ERROR s.ClientHandler [Thread-1] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:18:22,041 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:18:29,822 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:18:29,862 INFO s.DatabaseConnection [Thread-3] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:18:29,915 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 19:18:29,922 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:18:29,924 WARN s.ClientHandler [Thread-4] Nieznane polecenie: getGrades
+2024-12-04 19:18:29,925 WARN s.ClientHandler [Thread-4] Nieznane polecenie: student1
+2024-12-04 19:19:38,852 ERROR s.ClientHandler [Thread-3] Błąd obsługi klienta: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:19:38,852 ERROR s.ClientHandler [Thread-4] Błąd obsługi klienta: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:19:41,167 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:19:48,486 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:19:48,527 INFO s.DatabaseConnection [Thread-5] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:19:48,569 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 19:19:48,575 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:19:48,576 WARN s.ClientHandler [Thread-6] Nieznane polecenie: getGrades
+2024-12-04 19:19:48,577 WARN s.ClientHandler [Thread-6] Nieznane polecenie: student1
+2024-12-04 19:20:24,878 ERROR s.ClientHandler [Thread-5] Błąd obsługi klienta: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:20:24,878 ERROR s.ClientHandler [Thread-6] Błąd obsługi klienta: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:20:27,555 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:20:36,159 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:20:36,194 INFO s.DatabaseConnection [Thread-7] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:20:36,234 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-12-04 19:20:36,240 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:20:36,270 INFO s.DatabaseConnection [Thread-8] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:20:36,276 ERROR s.ClientHandler [Thread-8] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:20:36,349 ERROR s.ClientHandler [Thread-7] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:20:57,285 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:22:17,844 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:22:24,410 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:22:33,157 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:22:33,789 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:22:33,883 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-12-04 19:22:33,889 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:22:33,927 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:22:33,937 ERROR s.ClientHandler [Thread-1] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:22:34,009 ERROR s.ClientHandler [Thread-0] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:22:39,463 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:22:48,116 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:22:48,154 INFO s.DatabaseConnection [Thread-2] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:22:48,196 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 19:22:48,201 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:22:48,204 WARN s.ClientHandler [Thread-3] Nieznane polecenie: getGrades
+2024-12-04 19:22:48,204 WARN s.ClientHandler [Thread-3] Nieznane polecenie: student1
+2024-12-04 19:23:36,032 ERROR s.ClientHandler [Thread-3] Błąd obsługi klienta: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:23:36,032 ERROR s.ClientHandler [Thread-2] Błąd obsługi klienta: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:23:39,032 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:30:43,217 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:30:49,813 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:30:58,354 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:30:59,055 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:30:59,146 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 19:30:59,179 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:30:59,187 WARN s.ClientHandler [Thread-1] Nieznane polecenie: getGrades
+2024-12-04 19:30:59,188 WARN s.ClientHandler [Thread-1] Nieznane polecenie: student1
+2024-12-04 19:30:59,167 ERROR s.ClientHandler [Thread-0] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:36:23,289 ERROR k.GradesFrame [AWT-EventQueue-0] Błąd podczas pobierania ocen: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at klient.GradesFrame.fetchGrades(GradesFrame.java:60) ~[nowy/:?]
+	at klient.GradesFrame.initComponents(GradesFrame.java:30) ~[nowy/:?]
+	at klient.GradesFrame.<init>(GradesFrame.java:23) ~[nowy/:?]
+	at klient.LoginFrame.lambda$login$2(LoginFrame.java:136) ~[nowy/:?]
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318) ~[?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714) ~[?:?]
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400) [?:?]
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87) [?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90) [?:?]
+2024-12-04 19:36:24,722 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: student1
+2024-12-04 19:36:51,004 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:36:56,512 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:37:03,344 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:37:03,967 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:37:04,054 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 19:37:04,093 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:37:04,077 ERROR s.ClientHandler [Thread-0] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:37:04,099 WARN s.ClientHandler [Thread-1] Nieznane polecenie: getGrades
+2024-12-04 19:37:04,101 WARN s.ClientHandler [Thread-1] Nieznane polecenie: student1
+2024-12-04 19:38:34,859 ERROR k.GradesFrame [AWT-EventQueue-0] Błąd podczas pobierania ocen: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at klient.GradesFrame.fetchGrades(GradesFrame.java:60) ~[nowy/:?]
+	at klient.GradesFrame.initComponents(GradesFrame.java:30) ~[nowy/:?]
+	at klient.GradesFrame.<init>(GradesFrame.java:23) ~[nowy/:?]
+	at klient.LoginFrame.lambda$login$2(LoginFrame.java:136) ~[nowy/:?]
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318) ~[?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714) ~[?:?]
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400) [?:?]
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87) [?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90) [?:?]
+2024-12-04 19:38:37,691 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:38:39,086 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: student1
+2024-12-04 19:38:48,738 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:38:55,915 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:38:56,627 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:38:56,716 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 19:38:56,758 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:38:56,761 WARN s.ClientHandler [Thread-1] Nieznane polecenie: getGrades
+2024-12-04 19:38:56,761 WARN s.ClientHandler [Thread-1] Nieznane polecenie: student1
+2024-12-04 19:38:56,741 ERROR s.ClientHandler [Thread-0] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:39:07,148 ERROR k.GradesFrame [AWT-EventQueue-0] Błąd podczas pobierania ocen: 
+java.net.SocketException: Connection reset
+	at java.base/sun.nio.ch.NioSocketImpl.implRead(NioSocketImpl.java:318) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.read(NioSocketImpl.java:346) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl$1.read(NioSocketImpl.java:796) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.implRead(Socket.java:1116) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1103) ~[?:?]
+	at java.base/java.net.Socket$SocketInputStream.read(Socket.java:1097) ~[?:?]
+	at java.base/java.io.ObjectInputStream$PeekInputStream.peek(ObjectInputStream.java:2900) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peek(ObjectInputStream.java:3229) ~[?:?]
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3239) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at klient.GradesFrame.fetchGrades(GradesFrame.java:60) ~[nowy/:?]
+	at klient.GradesFrame.initComponents(GradesFrame.java:30) ~[nowy/:?]
+	at klient.GradesFrame.<init>(GradesFrame.java:23) ~[nowy/:?]
+	at klient.LoginFrame.lambda$login$2(LoginFrame.java:136) ~[nowy/:?]
+	at java.desktop/java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:318) ~[?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEventImpl(EventQueue.java:773) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:720) ~[?:?]
+	at java.desktop/java.awt.EventQueue$4.run(EventQueue.java:714) ~[?:?]
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:400) [?:?]
+	at java.base/java.security.ProtectionDomain$JavaSecurityAccessImpl.doIntersectionPrivilege(ProtectionDomain.java:87) [?:?]
+	at java.desktop/java.awt.EventQueue.dispatchEvent(EventQueue.java:742) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpOneEventForFilters(EventDispatchThread.java:203) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForFilter(EventDispatchThread.java:124) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEventsForHierarchy(EventDispatchThread.java:113) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:109) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.pumpEvents(EventDispatchThread.java:101) [?:?]
+	at java.desktop/java.awt.EventDispatchThread.run(EventDispatchThread.java:90) [?:?]
+2024-12-04 19:39:08,340 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: student1
+2024-12-04 19:39:09,687 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:39:20,598 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 19:39:28,637 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 19:39:47,006 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:39:47,706 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:39:47,805 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-12-04 19:39:47,837 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 19:39:47,820 ERROR s.ClientHandler [Thread-0] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 19:39:47,882 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 19:39:47,897 ERROR s.ClientHandler [Thread-1] Błąd obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.run(ClientHandler.java:31) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 20:39:10,792 INFO s.SerwerMain [main] Serwer uruchomiony na porcie 12345
+2024-12-04 20:39:19,875 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 20:39:29,279 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 20:39:29,295 INFO s.ClientHandler [Thread-0] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-12-04 20:39:29,945 INFO s.DatabaseConnection [Thread-0] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 20:39:29,982 INFO s.ClientHandler [Thread-0] Użytkownik student1 został pomyślnie uwierzytelniony.
+2024-12-04 20:39:29,999 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik student1 zalogowany pomyślnie.
+2024-12-04 20:39:30,005 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 20:39:30,005 INFO s.ClientHandler [Thread-1] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-12-04 20:39:30,041 INFO s.DatabaseConnection [Thread-1] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 20:39:30,054 INFO s.ClientHandler [Thread-1] Pobrano 3 ocen dla użytkownika: student1
+2024-12-04 20:39:30,061 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: student1
+2024-12-04 20:39:30,061 INFO k.GradesFrame [AWT-EventQueue-0] Oceny do wyświetlenia: [[Matematyka, 4.5], [Matematyka, 4.5], [Informatyka, 5.0]]
+2024-12-04 20:39:30,061 ERROR s.ClientHandler [Thread-1] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 20:39:30,091 INFO s.ClientHandler [Thread-1] Zakończono połączenie z klientem: /127.0.0.1
+2024-12-04 20:39:30,127 ERROR s.ClientHandler [Thread-0] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 20:39:30,128 INFO s.ClientHandler [Thread-0] Zakończono połączenie z klientem: /127.0.0.1
+2024-12-04 20:39:48,051 INFO k.KlientMain [main] Aplikacja klienta została uruchomiona.
+2024-12-04 20:40:01,718 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 20:40:01,719 INFO s.ClientHandler [Thread-2] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-12-04 20:40:01,753 INFO s.DatabaseConnection [Thread-2] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 20:40:01,753 INFO s.ClientHandler [Thread-2] Użytkownik nauczyciel1 został pomyślnie uwierzytelniony.
+2024-12-04 20:40:01,761 INFO k.LoginFrame [AWT-EventQueue-0] Użytkownik nauczyciel1 zalogowany pomyślnie.
+2024-12-04 20:40:01,764 INFO s.SerwerMain [main] Nowe połączenie od /127.0.0.1
+2024-12-04 20:40:01,764 INFO s.ClientHandler [Thread-3] Rozpoczęto obsługę klienta: /127.0.0.1
+2024-12-04 20:40:01,788 INFO s.DatabaseConnection [Thread-3] Połączenie z bazą danych zostało ustanowione.
+2024-12-04 20:40:01,793 WARN s.ClientHandler [Thread-3] Brak ocen do pobrania dla użytkownika: nauczyciel1
+2024-12-04 20:40:01,797 INFO k.GradesFrame [AWT-EventQueue-0] Pobrano oceny dla użytkownika: nauczyciel1
+2024-12-04 20:40:01,798 WARN k.GradesFrame [AWT-EventQueue-0] Brak ocen do wyświetlenia dla użytkownika: nauczyciel1
+2024-12-04 20:40:01,798 ERROR s.ClientHandler [Thread-3] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 20:40:01,800 INFO s.ClientHandler [Thread-3] Zakończono połączenie z klientem: /127.0.0.1
+2024-12-04 20:40:01,859 ERROR s.ClientHandler [Thread-2] Błąd podczas obsługi klienta: 
+java.io.EOFException: null
+	at java.base/java.io.ObjectInputStream$BlockDataInputStream.peekByte(ObjectInputStream.java:3241) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject0(ObjectInputStream.java:1701) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:528) ~[?:?]
+	at java.base/java.io.ObjectInputStream.readObject(ObjectInputStream.java:486) ~[?:?]
+	at serwer.ClientHandler.handleClient(ClientHandler.java:48) ~[nowy/:?]
+	at serwer.ClientHandler.run(ClientHandler.java:30) ~[nowy/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1575) [?:?]
+2024-12-04 20:40:01,859 INFO s.ClientHandler [Thread-2] Zakończono połączenie z klientem: /127.0.0.1

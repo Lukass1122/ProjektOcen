@@ -3,6 +3,7 @@ package klient;
 import javax.swing.*;
 import java.io.*;
 import java.net.Socket;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -12,32 +13,44 @@ public class GradesFrame extends JFrame {
     private String username;
     private JTable gradesTable;
 
+    // Konstruktor klasy GradesFrame - inicjuje GUI do wyświetlania ocen dla użytkownika
     public GradesFrame(String username) {
         this.username = username;
         setTitle("Oceny - " + username);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(400, 300);
         setLocationRelativeTo(null);
-        initComponents();
+        initComponents(); // Inicjalizacja komponentów GUI
         setVisible(true);
     }
 
+    // Metoda do inicjalizacji komponentów GUI
     private void initComponents() {
         // Pobierz oceny z serwera
         Object[][] data = fetchGrades();
 
-        // Nagłówki kolumn
+        if (data.length == 0) {
+            logger.warn("Brak ocen do wyświetlenia dla użytkownika: " + username);
+        } else {
+            logger.info("Oceny do wyświetlenia: " + Arrays.deepToString(data));
+        }
+
+        // Nagłówki kolumn tabeli
         String[] columnNames = {"Przedmiot", "Ocena"};
 
-        // Utwórz tabelę
+        // Tworzenie tabeli do wyświetlania ocen
         gradesTable = new JTable(data, columnNames);
         JScrollPane scrollPane = new JScrollPane(gradesTable);
         add(scrollPane);
+
+        // Odśwież tabelę
+        gradesTable.repaint();
     }
 
+    // Metoda do pobierania ocen z serwera
     private Object[][] fetchGrades() {
         try (
-                Socket socket = new Socket("localhost", 12345);
+                Socket socket = new Socket("localhost", 12345); // Połączenie z serwerem na porcie 12345
                 ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
                 ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
         ) {
@@ -45,6 +58,12 @@ public class GradesFrame extends JFrame {
             out.writeObject(username);
 
             Object[][] grades = (Object[][]) in.readObject();
+
+            if (grades == null) {
+                logger.error("Brak danych do wyświetlenia - serwer zwrócił null");
+                return new Object[0][0];
+            }
+
             logger.info("Pobrano oceny dla użytkownika: " + username);
             return grades;
         } catch (IOException | ClassNotFoundException ex) {
