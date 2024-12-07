@@ -32,8 +32,12 @@ public class AdminFrame extends JFrame {
         JButton logoutButton = new JButton("Wyloguj się");
         logoutButton.addActionListener(e -> logout());
 
+        JButton deleteUserButton = new JButton("Usuń użytkownika");
+        deleteUserButton.addActionListener(e -> openDeleteUserDialog());
+
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.add(editPasswordButton);
+        buttonPanel.add(deleteUserButton);
         buttonPanel.add(logoutButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
@@ -158,6 +162,65 @@ public class AdminFrame extends JFrame {
             JScrollPane teacherTable = createTeacherTable();
             JTabbedPane tabbedPane = (JTabbedPane) getContentPane().getComponent(0);
             tabbedPane.setComponentAt(1, teacherTable); // Odśwież drugą zakładkę
+        }
+    }
+
+    private void openDeleteUserDialog() {
+        String selectedTab = ((JTabbedPane) getContentPane().getComponent(0)).getTitleAt(((JTabbedPane) getContentPane().getComponent(0)).getSelectedIndex());
+
+        List<String[]> users = new ArrayList<>();
+        try {
+            if ("Studenci".equals(selectedTab)) {
+                users = client.getStudentUsers(); // Pobierz tylko studentów
+            } else if ("Nauczyciele".equals(selectedTab)) {
+                users = client.getTeacherUsers(); // Pobierz tylko nauczycieli
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania użytkowników.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Przygotowanie listy użytkowników
+        String[] userOptions = users.stream()
+                .map(user -> user[0]) // Wybieramy login użytkownika
+                .toArray(String[]::new);
+
+        // Wyświetlenie dialogu wyboru użytkownika
+        String selectedUser = (String) JOptionPane.showInputDialog(
+                this,
+                "Wybierz użytkownika do usunięcia:",
+                "Usuwanie użytkownika",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                userOptions,
+                userOptions.length > 0 ? userOptions[0] : null
+        );
+
+        if (selectedUser != null) {
+            confirmAndDeleteUser(selectedUser);
+        }
+    }
+
+    private void confirmAndDeleteUser(String username) {
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Czy na pewno chcesz usunąć użytkownika: " + username + "?",
+                "Potwierdzenie usunięcia",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            try {
+                boolean success = client.deleteUser(username);
+                if (success) {
+                    JOptionPane.showMessageDialog(this, "Użytkownik został usunięty.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                    refreshTable(); // Odśwież widok tabeli
+                } else {
+                    JOptionPane.showMessageDialog(this, "Nie udało się usunąć użytkownika.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                JOptionPane.showMessageDialog(this, "Błąd podczas usuwania użytkownika.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }
 

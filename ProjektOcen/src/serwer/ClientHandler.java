@@ -89,6 +89,9 @@ public class ClientHandler implements Runnable {
                     case "updateUserPassword":
                         handleUpdateUserPassword(in, out);
                         break;
+                    case "deleteUser":
+                        handleDeleteUser(in, out);
+                        break;
                     default:
                         logger.warn("Otrzymano nieznane żądanie: " + action);
                         break;
@@ -619,6 +622,31 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
         } catch (SQLException e) {
             logger.error("Błąd podczas pobierania użytkowników typu nauczyciel: ", e);
             out.writeObject(null);
+            out.flush();
+        }
+    }
+
+    private void handleDeleteUser(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+        String username = (String) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String query = "DELETE FROM uzytkownicy WHERE login = ?";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, username);
+            int rowsDeleted = stmt.executeUpdate();
+
+            if (rowsDeleted > 0) {
+                out.writeObject(true);
+                out.flush();
+                logger.info("Użytkownik " + username + " został usunięty.");
+            } else {
+                out.writeObject(false);
+                out.flush();
+                logger.warn("Nie udało się usunąć użytkownika: " + username);
+            }
+        } catch (SQLException e) {
+            logger.error("Błąd podczas usuwania użytkownika: ", e);
+            out.writeObject(false);
             out.flush();
         }
     }

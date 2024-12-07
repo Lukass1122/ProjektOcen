@@ -207,6 +207,14 @@ public class Client {
         return (Boolean) in.readObject();
     }
 
+    public boolean deleteUser(String username) throws IOException, ClassNotFoundException {
+        out.writeObject("deleteUser");
+        out.flush();
+        out.writeObject(username);
+        out.flush();
+        return (Boolean) in.readObject();
+    }
+
     public List<String[]> getStudentUsers() throws IOException, ClassNotFoundException {
         out.writeObject("getStudentUsers");
         out.flush();
