@@ -7,11 +7,13 @@ import org.apache.logging.log4j.Logger;
 public class KlientMain {
     private static final Logger logger = LogManager.getLogger(KlientMain.class);
 
+    // Punkt wejścia aplikacji klienckiej
     public static void main(String[] args) {
         logger.info("Aplikacja klienta została uruchomiona.");
 
+        // Uruchom GUI logowania na oddzielnym wątku
         SwingUtilities.invokeLater(() -> {
-            new LoginFrame();
+            new LoginFrame(); // Inicjalizacja GUI logowania
         });
     }
 }

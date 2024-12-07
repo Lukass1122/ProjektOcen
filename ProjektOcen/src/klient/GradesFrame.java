@@ -1,56 +1,90 @@
 package klient;
 
 import javax.swing.*;
-import java.io.*;
-import java.net.Socket;
+import javax.swing.border.EmptyBorder;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.io.IOException;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public class GradesFrame extends JFrame {
     private static final Logger logger = LogManager.getLogger(GradesFrame.class);
 
+    private Client client;
     private String username;
+
     private JTable gradesTable;
+    private DefaultTableModel tableModel;
 
     public GradesFrame(String username) {
         this.username = username;
-        setTitle("Oceny - " + username);
+        try {
+            client = new Client("localhost", 12345);
+        } catch (IOException e) {
+            logger.error("Błąd połączenia z serwerem: ", e);
+            JOptionPane.showMessageDialog(this, "Nie udało się połączyć z serwerem.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            System.exit(1);
+        }
+
+        setTitle("Panel Studenta - " + username);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 300);
+        setSize(600, 400);
         setLocationRelativeTo(null);
         initComponents();
+        loadGrades();
         setVisible(true);
     }
 
     private void initComponents() {
-        // Pobierz oceny z serwera
-        Object[][] data = fetchGrades();
-
-        // Nagłówki kolumn
-        String[] columnNames = {"Przedmiot", "Ocena"};
-
-        // Utwórz tabelę
-        gradesTable = new JTable(data, columnNames);
+        // Tabela z ocenami
+        tableModel = new DefaultTableModel();
+        tableModel.addColumn("Przedmiot");
+        tableModel.addColumn("Oceny");
+        gradesTable = new JTable(tableModel);
         JScrollPane scrollPane = new JScrollPane(gradesTable);
-        add(scrollPane);
+        add(scrollPane, BorderLayout.CENTER);
     }
 
-    private Object[][] fetchGrades() {
-        try (
-                Socket socket = new Socket("localhost", 12345);
-                ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
-                ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
-        ) {
-            out.writeObject("getGrades");
-            out.writeObject(username);
+    private void loadGrades() {
+        SwingWorker<Void, Void> worker = new SwingWorker<>() {
+            private Object[][] data;
+            private String errorMessage = null;
 
-            Object[][] grades = (Object[][]) in.readObject();
-            logger.info("Pobrano oceny dla użytkownika: " + username);
-            return grades;
-        } catch (IOException | ClassNotFoundException ex) {
-            logger.error("Błąd podczas pobierania ocen: ", ex);
-            JOptionPane.showMessageDialog(this, "Nie udało się pobrać ocen.", "Błąd", JOptionPane.ERROR_MESSAGE);
-            return new Object[0][0];
-        }
+            @Override
+            protected Void doInBackground() {
+                try {
+                    data = client.getGrades(username);
+                } catch (IOException e) {
+                    logger.error("Błąd połączenia z serwerem: ", e);
+                    errorMessage = "Nie udało się połączyć z serwerem.";
+                } catch (ClassNotFoundException e) {
+                    logger.error("Błąd podczas odczytu danych z serwera: ", e);
+                    errorMessage = "Błąd podczas komunikacji z serwerem.";
+                }
+                return null;
+            }
+
+            @Override
+            protected void done() {
+                if (errorMessage != null) {
+                    JOptionPane.showMessageDialog(GradesFrame.this, errorMessage, "Błąd", JOptionPane.ERROR_MESSAGE);
+                } else if (data != null) {
+                    tableModel.setRowCount(0);
+                    if (data.length == 0) {
+                        logger.warn("Brak ocen do wyświetlenia dla studenta: " + username);
+                        JOptionPane.showMessageDialog(GradesFrame.this, "Nie ma ocen do wyświetlenia.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
+                    } else {
+                        logger.info("Oceny do wyświetlenia: " + Arrays.deepToString(data));
+                        for (Object[] row : data) {
+                            tableModel.addRow(row);
+                        }
+                    }
+                }
+            }
+        };
+
+        worker.execute();
     }
 }

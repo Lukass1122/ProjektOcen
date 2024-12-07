@@ -1,17 +1,18 @@
 package serwer;
 
-public class User implements java.io.Serializable {
+public class User {
     private int id;
     private String login;
     private String userType;
+    private Integer subjectId;
 
-    public User(int id, String login, String userType) {
+    public User(int id, String login, String userType, Integer subjectId) {
         this.id = id;
         this.login = login;
         this.userType = userType;
+        this.subjectId = subjectId;
     }
 
-    // Gettery i ewentualnie settery
     public int getId() {
         return id;
     }
@@ -22,5 +23,9 @@ public class User implements java.io.Serializable {
 
     public String getUserType() {
         return userType;
+    }
+
+    public Integer getSubjectId() {
+        return subjectId;
     }
 }
