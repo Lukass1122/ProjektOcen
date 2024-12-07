@@ -180,6 +180,23 @@ public class Client {
         return false;
     }
 
+    public boolean deleteSpecificGrade(String studentLogin, Integer subjectId, double grade) throws IOException, ClassNotFoundException {
+        out.writeObject("deleteSpecificGrade");
+        out.flush();
+        out.writeObject(studentLogin);
+        out.flush();
+        out.writeInt(subjectId);
+        out.flush();
+        out.writeObject(grade);
+        out.flush();
+
+        Object response = in.readObject();
+        if (response instanceof Boolean) {
+            return (Boolean) response;
+        }
+        return false;
+    }
+
     public void close() throws IOException {
         socket.close();
         logger.info("Połączenie z serwerem zostało zamknięte.");

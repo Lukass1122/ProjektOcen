@@ -65,6 +65,9 @@ public class ClientHandler implements Runnable {
                     case "deleteGrade":
                         handleDeleteGrade(in, out);
                         break;
+                    case "deleteSpecificGrade":
+                        handleDeleteSpecificGrade(in, out);
+                        break;
                     case "register":
                         handleRegister(in, out);
                         break;
@@ -87,7 +90,49 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+    private void handleDeleteSpecificGrade(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+        String studentLogin = (String) in.readObject();
+        int subjectId = in.readInt();
+        double grade = (Double) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String studentQuery = "SELECT id FROM uzytkownicy WHERE login = ? AND typ_uzytkownika = 'student'";
+            PreparedStatement studentStmt = conn.prepareStatement(studentQuery);
+            studentStmt.setString(1, studentLogin);
+            ResultSet studentRs = studentStmt.executeQuery();
+
+            if (studentRs.next()) {
+                int studentId = studentRs.getInt("id");
+
+                String deleteQuery = "DELETE FROM oceny WHERE id_studenta = ? AND id_przedmiotu = ? AND ocena = ? LIMIT 1";
+                PreparedStatement deleteStmt = conn.prepareStatement(deleteQuery);
+                deleteStmt.setInt(1, studentId);
+                deleteStmt.setInt(2, subjectId);
+                deleteStmt.setDouble(3, grade);
+
+                int rowsDeleted = deleteStmt.executeUpdate();
+                if (rowsDeleted > 0) {
+                    out.writeObject(true);
+                    out.flush();
+                    logger.info("Usunięto ocenę " + grade + " dla studenta " + studentLogin + " z przedmiotu " + subjectId);
+                } else {
+                    out.writeObject(false);
+                    out.flush();
+                    logger.warn("Nie znaleziono oceny do usunięcia.");
+                }
+            } else {
+                out.writeObject(false);
+                out.flush();
+                logger.warn("Nie znaleziono studenta: " + studentLogin);
+            }
+        } catch (SQLException e) {
+            logger.error("Błąd podczas usuwania oceny: ", e);
+            out.writeObject(false);
+            out.flush();
+        }
+    }
+
+private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
         String username = (String) in.readObject();
         String password = (String) in.readObject();
         User user = authenticateUser(username, password);

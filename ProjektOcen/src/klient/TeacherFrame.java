@@ -5,8 +5,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.IOException;
-import java.util.Arrays;
 import java.net.SocketTimeoutException;
+import java.util.Arrays;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -57,6 +57,11 @@ public class TeacherFrame extends JFrame {
         tableModel.addColumn("Student");
         tableModel.addColumn("Oceny");
         gradesTable = new JTable(tableModel);
+
+        // Konfiguracja tabeli dla wyboru pojedynczych komórek
+        gradesTable.setCellSelectionEnabled(true);
+        gradesTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
         JScrollPane scrollPane = new JScrollPane(gradesTable);
         add(scrollPane, BorderLayout.CENTER);
 
@@ -123,17 +128,6 @@ public class TeacherFrame extends JFrame {
         worker.execute();
     }
 
-    private void logout() {
-        logger.info("Wylogowywanie użytkownika: " + username);
-        try {
-            client.close();
-        } catch (IOException e) {
-            logger.error("Błąd podczas zamykania połączenia z serwerem: ", e);
-        }
-        dispose();
-        new LoginFrame();
-    }
-
     private void addGrade() {
         JTextField studentField = new JTextField();
         JTextField gradeField = new JTextField();
@@ -154,7 +148,7 @@ public class TeacherFrame extends JFrame {
             }
 
             try {
-                double grade = Double.parseDouble(gradeStr);
+                double grade = Double.parseDouble(gradeStr.replace(",", ".")); // Zamień przecinek na kropkę
                 if (grade < 1.0 || grade > 6.0) {
                     JOptionPane.showMessageDialog(this, "Ocena musi być w zakresie od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
                     return;
@@ -179,50 +173,68 @@ public class TeacherFrame extends JFrame {
 
     private void editGrade() {
         int selectedRow = gradesTable.getSelectedRow();
-        if (selectedRow >= 0) {
+        int selectedColumn = gradesTable.getSelectedColumn();
+
+        if (selectedRow >= 0 && selectedColumn == 1) { // Kolumna 1 to oceny
             String student = (String) tableModel.getValueAt(selectedRow, 0);
-            String currentGrades = (String) tableModel.getValueAt(selectedRow, 1);
-            String newGradeStr = JOptionPane.showInputDialog(this, "Dodaj nową ocenę dla " + student + " w " + subjectName + ":", "Dodaj Ocenę", JOptionPane.PLAIN_MESSAGE);
+            String currentGrades = (String) tableModel.getValueAt(selectedRow, selectedColumn);
+
+            String newGradeStr = JOptionPane.showInputDialog(this, "Podaj nową ocenę:", currentGrades);
             if (newGradeStr != null && !newGradeStr.trim().isEmpty()) {
                 try {
-                    double newGrade = Double.parseDouble(newGradeStr.trim());
+                    double newGrade = Double.parseDouble(newGradeStr.trim().replace(",", ".")); // Zamień przecinek na kropkę
                     if (newGrade < 1.0 || newGrade > 6.0) {
                         JOptionPane.showMessageDialog(this, "Ocena musi być w zakresie od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
                         return;
                     }
                     boolean success = client.addGrade(student, subjectId, newGrade);
                     if (success) {
-                        logger.info("Dodano ocenę " + newGrade + " dla " + student + " z " + subjectName);
+                        logger.info("Edytowano ocenę " + newGrade + " dla " + student);
                         loadGrades();
-                        JOptionPane.showMessageDialog(this, "Ocena została dodana.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                        JOptionPane.showMessageDialog(this, "Ocena została zaktualizowana.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
                     } else {
-                        logger.warn("Nie udało się dodać oceny.");
-                        JOptionPane.showMessageDialog(this, "Nie udało się dodać oceny. Upewnij się, że student ma mniej niż 5 ocen z tego przedmiotu.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                        logger.warn("Nie udało się edytować oceny.");
+                        JOptionPane.showMessageDialog(this, "Nie udało się edytować oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
                     }
                 } catch (NumberFormatException e) {
                     JOptionPane.showMessageDialog(this, "Niepoprawna ocena. Użyj liczby od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
                 } catch (IOException | ClassNotFoundException e) {
-                    logger.error("Błąd podczas dodawania oceny: ", e);
-                    JOptionPane.showMessageDialog(this, "Błąd podczas dodawania oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                    logger.error("Błąd podczas edytowania oceny: ", e);
+                    JOptionPane.showMessageDialog(this, "Błąd podczas edytowania oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
                 }
             }
         } else {
-            JOptionPane.showMessageDialog(this, "Proszę wybrać studenta do dodania oceny.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Proszę wybrać komórkę z oceną do edycji.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
         }
     }
-
     private void deleteGrade() {
         int selectedRow = gradesTable.getSelectedRow();
-        if (selectedRow >= 0) {
+        int selectedColumn = gradesTable.getSelectedColumn();
+
+        if (selectedRow >= 0 && selectedColumn == 1) { // Kolumna 1 to oceny
             String student = (String) tableModel.getValueAt(selectedRow, 0);
-            int confirm = JOptionPane.showConfirmDialog(this, "Czy na pewno chcesz usunąć wszystkie oceny " + student + " z " + subjectName + "?", "Potwierdzenie", JOptionPane.YES_NO_OPTION);
-            if (confirm == JOptionPane.YES_OPTION) {
+            String grades = (String) tableModel.getValueAt(selectedRow, selectedColumn);
+
+            // Pytanie użytkownika o wybór oceny do usunięcia
+            String[] gradeArray = grades.replace("[", "").replace("]", "").split(", ");
+            String selectedGrade = (String) JOptionPane.showInputDialog(
+                    this,
+                    "Wybierz ocenę do usunięcia:",
+                    "Usuń Ocenę",
+                    JOptionPane.PLAIN_MESSAGE,
+                    null,
+                    gradeArray,
+                    gradeArray[0]
+            );
+
+            if (selectedGrade != null) {
                 try {
-                    boolean success = client.deleteGrade(student, subjectName);
+                    double gradeToDelete = Double.parseDouble(selectedGrade);
+                    boolean success = client.deleteSpecificGrade(student, subjectId, gradeToDelete);
                     if (success) {
-                        logger.info("Usunięto ocenę/oceny dla " + student + " z " + subjectName);
+                        logger.info("Usunięto ocenę " + gradeToDelete + " dla " + student);
                         loadGrades();
-                        JOptionPane.showMessageDialog(this, "Ocena/e zostały usunięte.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                        JOptionPane.showMessageDialog(this, "Ocena została usunięta.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
                     } else {
                         logger.warn("Nie udało się usunąć oceny.");
                         JOptionPane.showMessageDialog(this, "Nie udało się usunąć oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
@@ -233,7 +245,18 @@ public class TeacherFrame extends JFrame {
                 }
             }
         } else {
-            JOptionPane.showMessageDialog(this, "Proszę wybrać studenta do usunięcia oceny.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Proszę wybrać komórkę z ocenami do usunięcia.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
         }
+    }
+
+    private void logout() {
+        logger.info("Wylogowywanie użytkownika: " + username);
+        try {
+            client.close();
+        } catch (IOException e) {
+            logger.error("Błąd podczas zamykania połączenia z serwerem: ", e);
+        }
+        dispose();
+        new LoginFrame();
     }
 }
