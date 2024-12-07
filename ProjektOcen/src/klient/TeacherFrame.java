@@ -5,8 +5,8 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.IOException;
-import java.net.SocketTimeoutException;
 import java.util.Arrays;
+import java.net.SocketTimeoutException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -24,6 +24,7 @@ public class TeacherFrame extends JFrame {
     private JButton addGradeButton;
     private JButton editGradeButton;
     private JButton deleteGradeButton;
+    private JButton logoutButton;
 
     public TeacherFrame(Client client, String username, int teacherId, Integer subjectId, String subjectName) {
         this.client = client;
@@ -64,14 +65,17 @@ public class TeacherFrame extends JFrame {
         addGradeButton = new JButton("Dodaj Ocenę");
         editGradeButton = new JButton("Edytuj Ocenę");
         deleteGradeButton = new JButton("Usuń Ocenę");
+        logoutButton = new JButton("Wyloguj się");
 
         addGradeButton.addActionListener(e -> addGrade());
         editGradeButton.addActionListener(e -> editGrade());
         deleteGradeButton.addActionListener(e -> deleteGrade());
+        logoutButton.addActionListener(e -> logout());
 
         buttonPanel.add(addGradeButton);
         buttonPanel.add(editGradeButton);
         buttonPanel.add(deleteGradeButton);
+        buttonPanel.add(logoutButton);
         add(buttonPanel, BorderLayout.SOUTH);
     }
 
@@ -117,6 +121,17 @@ public class TeacherFrame extends JFrame {
         };
 
         worker.execute();
+    }
+
+    private void logout() {
+        logger.info("Wylogowywanie użytkownika: " + username);
+        try {
+            client.close();
+        } catch (IOException e) {
+            logger.error("Błąd podczas zamykania połączenia z serwerem: ", e);
+        }
+        dispose();
+        new LoginFrame();
     }
 
     private void addGrade() {

@@ -17,6 +17,7 @@ public class GradesFrame extends JFrame {
 
     private JTable gradesTable;
     private DefaultTableModel tableModel;
+    private JButton logoutButton;
 
     public GradesFrame(String username) {
         this.username = username;
@@ -45,6 +46,11 @@ public class GradesFrame extends JFrame {
         gradesTable = new JTable(tableModel);
         JScrollPane scrollPane = new JScrollPane(gradesTable);
         add(scrollPane, BorderLayout.CENTER);
+
+        // Przycisk wylogowania
+        logoutButton = new JButton("Wyloguj się");
+        logoutButton.addActionListener(e -> logout());
+        add(logoutButton, BorderLayout.SOUTH);
     }
 
     private void loadGrades() {
@@ -86,5 +92,16 @@ public class GradesFrame extends JFrame {
         };
 
         worker.execute();
+    }
+
+    private void logout() {
+        logger.info("Wylogowywanie użytkownika: " + username);
+        try {
+            client.close();
+        } catch (IOException e) {
+            logger.error("Błąd podczas zamykania połączenia z serwerem: ", e);
+        }
+        dispose();
+        new LoginFrame();
     }
 }
