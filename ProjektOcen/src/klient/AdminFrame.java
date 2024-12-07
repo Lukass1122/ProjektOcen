@@ -5,6 +5,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.io.IOException;
 import java.util.List;
+import java.util.ArrayList;
 
 public class AdminFrame extends JFrame {
     private Client client;
@@ -23,6 +24,13 @@ public class AdminFrame extends JFrame {
         tabbedPane.add("Nauczyciele", createTeacherTable());
 
         add(tabbedPane, BorderLayout.CENTER);
+
+        JButton editPasswordButton = new JButton("Edytuj hasło użytkownika");
+        editPasswordButton.addActionListener(e -> openEditPasswordDialog());
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.add(editPasswordButton);
+        add(buttonPanel, BorderLayout.SOUTH);
+
         setVisible(true);
     }
 
@@ -58,5 +66,77 @@ public class AdminFrame extends JFrame {
 
         JTable table = new JTable(model);
         return new JScrollPane(table);
+    }
+
+    private void openEditPasswordDialog() {
+        String selectedTab = ((JTabbedPane) getContentPane().getComponent(0)).getTitleAt(((JTabbedPane) getContentPane().getComponent(0)).getSelectedIndex());
+
+        List<String[]> users = new ArrayList<>();
+        try {
+            if ("Studenci".equals(selectedTab)) {
+                users = client.getStudentUsers(); // Pobierz tylko studentów
+            } else if ("Nauczyciele".equals(selectedTab)) {
+                users = client.getTeacherUsers(); // Pobierz tylko nauczycieli
+            }
+        } catch (IOException | ClassNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania użytkowników.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // Przygotowanie listy użytkowników
+        String[] userOptions = users.stream()
+                .map(user -> user[0]) // Wybieramy login użytkownika
+                .toArray(String[]::new);
+
+        // Wyświetlenie dialogu wyboru użytkownika
+        String selectedUser = (String) JOptionPane.showInputDialog(
+                this,
+                "Wybierz użytkownika do edycji hasła:",
+                "Edycja hasła",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                userOptions,
+                userOptions.length > 0 ? userOptions[0] : null
+        );
+
+        if (selectedUser != null) {
+            openPasswordEditor(selectedUser);
+        }
+    }
+
+
+    private void openPasswordEditor(String username) {
+        JTextField passwordField = new JTextField();
+
+        Object[] message = {
+                "Nowe hasło dla użytkownika: " + username,
+                passwordField
+        };
+
+        int option = JOptionPane.showConfirmDialog(
+                this,
+                message,
+                "Edycja hasła",
+                JOptionPane.OK_CANCEL_OPTION
+        );
+
+        if (option == JOptionPane.OK_OPTION) {
+            String newPassword = passwordField.getText().trim();
+            if (newPassword.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Hasło nie może być puste.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            try {
+                boolean success = client.updateUserPassword(username, newPassword);
+                if (success) {
+                    JOptionPane.showMessageDialog(this, "Hasło zostało zaktualizowane.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Nie udało się zaktualizować hasła.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                JOptionPane.showMessageDialog(this, "Błąd podczas aktualizacji hasła.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }
 }

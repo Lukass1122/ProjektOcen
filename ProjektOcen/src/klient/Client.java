@@ -197,6 +197,16 @@ public class Client {
         return false;
     }
 
+    public boolean updateUserPassword(String username, String newPassword) throws IOException, ClassNotFoundException {
+        out.writeObject("updateUserPassword");
+        out.flush();
+        out.writeObject(username);
+        out.flush();
+        out.writeObject(newPassword);
+        out.flush();
+        return (Boolean) in.readObject();
+    }
+
     public List<String[]> getStudentUsers() throws IOException, ClassNotFoundException {
         out.writeObject("getStudentUsers");
         out.flush();

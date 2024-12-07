@@ -86,6 +86,9 @@ public class ClientHandler implements Runnable {
                     case "getTeacherUsers":
                         handleGetTeacherUsers(out);
                         break;
+                    case "updateUserPassword":
+                        handleUpdateUserPassword(in, out);
+                        break;
                     default:
                         logger.warn("Otrzymano nieznane żądanie: " + action);
                         break;
@@ -257,6 +260,33 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
         } catch (SQLException e) {
             logger.error("Błąd podczas pobierania ocen nauczyciela: ", e);
             out.writeObject(null);
+            out.flush();
+        }
+    }
+
+    private void handleUpdateUserPassword(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+        String username = (String) in.readObject();
+        String newPassword = (String) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String query = "UPDATE uzytkownicy SET haslo = ? WHERE login = ?";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, newPassword);
+            stmt.setString(2, username);
+            int rowsUpdated = stmt.executeUpdate();
+
+            if (rowsUpdated > 0) {
+                out.writeObject(true);
+                out.flush();
+                logger.info("Zaktualizowano hasło dla użytkownika: " + username);
+            } else {
+                out.writeObject(false);
+                out.flush();
+                logger.warn("Nie udało się zaktualizować hasła dla użytkownika: " + username);
+            }
+        } catch (SQLException e) {
+            logger.error("Błąd podczas aktualizacji hasła: ", e);
+            out.writeObject(false);
             out.flush();
         }
     }
