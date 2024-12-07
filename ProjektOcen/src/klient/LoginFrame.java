@@ -167,7 +167,16 @@ public class LoginFrame extends JFrame {
                     JOptionPane.showMessageDialog(LoginFrame.this, errorMessage, "Błąd", JOptionPane.ERROR_MESSAGE);
                 } else if (response != null && response.isSuccess()) {
                     logger.info("Użytkownik " + login + " zalogowany pomyślnie jako " + response.getUserType());
-                    if ("student".equals(response.getUserType())) {
+                    if ("admin".equals(response.getUserType())) {
+                        try {
+                            Client client = new Client("localhost", 12345);
+                            new AdminFrame(client); // Przejście do widoku administratora
+                            dispose();
+                        } catch (IOException ex) {
+                            logger.error("Błąd połączenia z serwerem podczas tworzenia AdminFrame: ", ex);
+                            JOptionPane.showMessageDialog(LoginFrame.this, "Nie udało się połączyć z serwerem.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                        }
+                    } else if ("student".equals(response.getUserType())) {
                         new GradesFrame(login);
                         dispose();
                     } else if ("nauczyciel".equals(response.getUserType())) {

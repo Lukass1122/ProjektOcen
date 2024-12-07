@@ -80,6 +80,12 @@ public class ClientHandler implements Runnable {
                     case "getSubjects":
                         handleGetSubjects(in, out);
                         break;
+                    case "getStudentUsers":
+                        handleGetStudentUsers(out);
+                        break;
+                    case "getTeacherUsers":
+                        handleGetTeacherUsers(out);
+                        break;
                     default:
                         logger.warn("Otrzymano nieznane żądanie: " + action);
                         break;
@@ -540,6 +546,48 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
             logger.info("Zwrócono listę przedmiotów.");
         } catch (SQLException e) {
             logger.error("Błąd podczas pobierania przedmiotów: ", e);
+            out.writeObject(null);
+            out.flush();
+        }
+    }
+
+    private void handleGetStudentUsers(ObjectOutputStream out) throws IOException {
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String query = "SELECT login, haslo FROM uzytkownicy WHERE typ_uzytkownika = 'student'";
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(query);
+
+            List<String[]> studentUsers = new ArrayList<>();
+            while (rs.next()) {
+                studentUsers.add(new String[]{rs.getString("login"), rs.getString("haslo")});
+            }
+            out.writeObject(studentUsers);
+            out.flush();
+        } catch (SQLException e) {
+            logger.error("Błąd podczas pobierania użytkowników typu student: ", e);
+            out.writeObject(null);
+            out.flush();
+        }
+    }
+
+    private void handleGetTeacherUsers(ObjectOutputStream out) throws IOException {
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String query = "SELECT login, haslo, id_przedmiotu FROM uzytkownicy WHERE typ_uzytkownika = 'nauczyciel'";
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(query);
+
+            List<String[]> teacherUsers = new ArrayList<>();
+            while (rs.next()) {
+                teacherUsers.add(new String[]{
+                        rs.getString("login"),
+                        rs.getString("haslo"),
+                        rs.getString("id_przedmiotu") == null ? "Brak przedmiotu" : rs.getString("id_przedmiotu")
+                });
+            }
+            out.writeObject(teacherUsers);
+            out.flush();
+        } catch (SQLException e) {
+            logger.error("Błąd podczas pobierania użytkowników typu nauczyciel: ", e);
             out.writeObject(null);
             out.flush();
         }

@@ -197,6 +197,18 @@ public class Client {
         return false;
     }
 
+    public List<String[]> getStudentUsers() throws IOException, ClassNotFoundException {
+        out.writeObject("getStudentUsers");
+        out.flush();
+        return (List<String[]>) in.readObject();
+    }
+
+    public List<String[]> getTeacherUsers() throws IOException, ClassNotFoundException {
+        out.writeObject("getTeacherUsers");
+        out.flush();
+        return (List<String[]>) in.readObject();
+    }
+
     public void close() throws IOException {
         socket.close();
         logger.info("Połączenie z serwerem zostało zamknięte.");
