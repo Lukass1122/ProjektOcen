@@ -25,10 +25,16 @@ public class AdminFrame extends JFrame {
 
         add(tabbedPane, BorderLayout.CENTER);
 
+        // Dolny pasek z przyciskami
         JButton editPasswordButton = new JButton("Edytuj hasło użytkownika");
         editPasswordButton.addActionListener(e -> openEditPasswordDialog());
+
+        JButton logoutButton = new JButton("Wyloguj się");
+        logoutButton.addActionListener(e -> logout());
+
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         buttonPanel.add(editPasswordButton);
+        buttonPanel.add(logoutButton);
         add(buttonPanel, BorderLayout.SOUTH);
 
         setVisible(true);
@@ -131,12 +137,41 @@ public class AdminFrame extends JFrame {
                 boolean success = client.updateUserPassword(username, newPassword);
                 if (success) {
                     JOptionPane.showMessageDialog(this, "Hasło zostało zaktualizowane.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                    refreshTable(); // Odśwież widok tabeli
                 } else {
                     JOptionPane.showMessageDialog(this, "Nie udało się zaktualizować hasła.", "Błąd", JOptionPane.ERROR_MESSAGE);
                 }
             } catch (IOException | ClassNotFoundException e) {
                 JOptionPane.showMessageDialog(this, "Błąd podczas aktualizacji hasła.", "Błąd", JOptionPane.ERROR_MESSAGE);
             }
+        }
+    }
+
+    private void refreshTable() {
+        String selectedTab = ((JTabbedPane) getContentPane().getComponent(0)).getTitleAt(((JTabbedPane) getContentPane().getComponent(0)).getSelectedIndex());
+
+        if ("Studenci".equals(selectedTab)) {
+            JScrollPane studentTable = createStudentTable();
+            JTabbedPane tabbedPane = (JTabbedPane) getContentPane().getComponent(0);
+            tabbedPane.setComponentAt(0, studentTable); // Odśwież pierwszą zakładkę
+        } else if ("Nauczyciele".equals(selectedTab)) {
+            JScrollPane teacherTable = createTeacherTable();
+            JTabbedPane tabbedPane = (JTabbedPane) getContentPane().getComponent(0);
+            tabbedPane.setComponentAt(1, teacherTable); // Odśwież drugą zakładkę
+        }
+    }
+
+    private void logout() {
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Czy na pewno chcesz się wylogować?",
+                "Wylogowanie",
+                JOptionPane.YES_NO_OPTION
+        );
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            dispose(); // Zamknięcie bieżącego okna
+            new LoginFrame(); // Powrót do ekranu logowania
         }
     }
 }
