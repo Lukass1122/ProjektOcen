@@ -73,7 +73,7 @@ public class TeacherFrame extends JFrame {
         logoutButton = new JButton("Wyloguj się");
 
         addGradeButton.addActionListener(e -> addGrade());
-        editGradeButton.addActionListener(e -> editGrade());
+        editGradeButton.addActionListener(e -> openEditGradeDialog());
         deleteGradeButton.addActionListener(e -> deleteGrade());
         logoutButton.addActionListener(e -> logout());
 
@@ -171,42 +171,89 @@ public class TeacherFrame extends JFrame {
         }
     }
 
-    private void editGrade() {
+    private void openEditGradeDialog() {
         int selectedRow = gradesTable.getSelectedRow();
         int selectedColumn = gradesTable.getSelectedColumn();
 
         if (selectedRow >= 0 && selectedColumn == 1) { // Kolumna 1 to oceny
             String student = (String) tableModel.getValueAt(selectedRow, 0);
-            String currentGrades = (String) tableModel.getValueAt(selectedRow, selectedColumn);
+            String grades = (String) tableModel.getValueAt(selectedRow, selectedColumn);
 
-            String newGradeStr = JOptionPane.showInputDialog(this, "Podaj nową ocenę:", currentGrades);
-            if (newGradeStr != null && !newGradeStr.trim().isEmpty()) {
-                try {
-                    double newGrade = Double.parseDouble(newGradeStr.trim().replace(",", ".")); // Zamień przecinek na kropkę
-                    if (newGrade < 1.0 || newGrade > 6.0) {
-                        JOptionPane.showMessageDialog(this, "Ocena musi być w zakresie od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                        return;
-                    }
-                    boolean success = client.addGrade(student, subjectId, newGrade);
-                    if (success) {
-                        logger.info("Edytowano ocenę " + newGrade + " dla " + student);
-                        loadGrades();
-                        JOptionPane.showMessageDialog(this, "Ocena została zaktualizowana.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
-                    } else {
-                        logger.warn("Nie udało się edytować oceny.");
-                        JOptionPane.showMessageDialog(this, "Nie udało się edytować oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                    }
-                } catch (NumberFormatException e) {
-                    JOptionPane.showMessageDialog(this, "Niepoprawna ocena. Użyj liczby od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                } catch (IOException | ClassNotFoundException e) {
-                    logger.error("Błąd podczas edytowania oceny: ", e);
-                    JOptionPane.showMessageDialog(this, "Błąd podczas edytowania oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                }
+            // Wybór oceny do edycji
+            String[] gradeArray = grades.replace("[", "").replace("]", "").split(", ");
+            String selectedGrade = (String) JOptionPane.showInputDialog(
+                    this,
+                    "Wybierz ocenę do edycji:",
+                    "Edycja oceny",
+                    JOptionPane.PLAIN_MESSAGE,
+                    null,
+                    gradeArray,
+                    gradeArray[0]
+            );
+
+            if (selectedGrade != null) {
+                openGradeDescriptionDialog(student, selectedGrade);
             }
         } else {
-            JOptionPane.showMessageDialog(this, "Proszę wybrać komórkę z oceną do edycji.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Proszę wybrać komórkę z ocenami do edycji.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
         }
     }
+
+    private void openGradeDescriptionDialog(String student, String selectedGrade) {
+        String currentDescription = "";
+        try {
+            currentDescription = client.getGradeDescription(student, selectedGrade);
+        } catch (IOException | ClassNotFoundException e) {
+            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania opisu oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        JTextField gradeField = new JTextField(selectedGrade); // Pole do edycji oceny
+        JTextField descriptionField = new JTextField(currentDescription); // Pole do edycji opisu
+
+        Object[] message = {
+                "Student: " + student,
+                "Ocena (zmień wartość):",
+                gradeField,
+                "Opis oceny:",
+                descriptionField
+        };
+
+        int option = JOptionPane.showConfirmDialog(
+                this,
+                message,
+                "Edytuj ocenę i opis",
+                JOptionPane.OK_CANCEL_OPTION
+        );
+
+        if (option == JOptionPane.OK_OPTION) {
+            String newGrade = gradeField.getText().trim();
+            String newDescription = descriptionField.getText().trim();
+
+            // Walidacja oceny
+            if (newGrade.isEmpty() || !newGrade.matches("[1-6]")) {
+                JOptionPane.showMessageDialog(this, "Ocena musi być liczbą od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            if (newDescription.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Opis nie może być pusty.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            try {
+                boolean success = client.editGradeAndDescription(student, selectedGrade, newGrade, newDescription);
+                if (success) {
+                    JOptionPane.showMessageDialog(this, "Ocena i opis zostały zaktualizowane.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Nie udało się zaktualizować oceny i opisu.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                JOptionPane.showMessageDialog(this, "Błąd podczas aktualizacji oceny i opisu.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
     private void deleteGrade() {
         int selectedRow = gradesTable.getSelectedRow();
         int selectedColumn = gradesTable.getSelectedColumn();

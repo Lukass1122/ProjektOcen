@@ -62,6 +62,15 @@ public class ClientHandler implements Runnable {
                     case "editGrade":
                         handleEditGrade(in, out);
                         break;
+                    case "editGradeDescription":
+                        handleEditGradeDescription(in, out);
+                        break;
+                    case "getGradeDescription":
+                        handleGetGradeDescription(in, out);
+                        break;
+                    case "editGradeAndDescription":
+                        handleEditGradeAndDescription(in, out);
+                        break;
                     case "deleteGrade":
                         handleDeleteGrade(in, out);
                         break;
@@ -427,6 +436,138 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
         }
     }
 
+    private void handleEditGradeDescription(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+        String studentLogin = (String) in.readObject();
+        String grade = (String) in.readObject();
+        String description = (String) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            // Pobierz ID studenta
+            String studentQuery = "SELECT id FROM uzytkownicy WHERE login = ? AND typ_uzytkownika = 'student'";
+            PreparedStatement studentStmt = conn.prepareStatement(studentQuery);
+            studentStmt.setString(1, studentLogin);
+            ResultSet studentRs = studentStmt.executeQuery();
+
+            if (studentRs.next()) {
+                int studentId = studentRs.getInt("id");
+
+                // Aktualizacja opisu oceny
+                String updateQuery = "UPDATE oceny SET opis = ? WHERE id_studenta = ? AND ocena = ? LIMIT 1";
+                PreparedStatement updateStmt = conn.prepareStatement(updateQuery);
+                updateStmt.setString(1, description);
+                updateStmt.setInt(2, studentId);
+                updateStmt.setString(3, grade);
+
+                int rowsUpdated = updateStmt.executeUpdate();
+                if (rowsUpdated > 0) {
+                    out.writeObject(true);
+                    out.flush();
+                    logger.info("Zaktualizowano opis dla oceny " + grade + " studenta " + studentLogin);
+                } else {
+                    out.writeObject(false);
+                    out.flush();
+                    logger.warn("Nie udało się zaktualizować opisu dla oceny " + grade + " studenta " + studentLogin);
+                }
+            } else {
+                out.writeObject(false);
+                out.flush();
+                logger.warn("Nie znaleziono studenta: " + studentLogin);
+            }
+        } catch (SQLException e) {
+            logger.error("Błąd podczas aktualizacji opisu oceny: ", e);
+            out.writeObject(false);
+            out.flush();
+        }
+    }
+
+    private void handleGetGradeDescription(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+        String studentLogin = (String) in.readObject();
+        String grade = (String) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            // Pobierz ID studenta
+            String studentQuery = "SELECT id FROM uzytkownicy WHERE login = ? AND typ_uzytkownika = 'student'";
+            PreparedStatement studentStmt = conn.prepareStatement(studentQuery);
+            studentStmt.setString(1, studentLogin);
+            ResultSet studentRs = studentStmt.executeQuery();
+
+            if (studentRs.next()) {
+                int studentId = studentRs.getInt("id");
+
+                // Pobierz aktualny opis oceny
+                String descriptionQuery = "SELECT opis FROM oceny WHERE id_studenta = ? AND ocena = ? LIMIT 1";
+                PreparedStatement descriptionStmt = conn.prepareStatement(descriptionQuery);
+                descriptionStmt.setInt(1, studentId);
+                descriptionStmt.setString(2, grade);
+                ResultSet descriptionRs = descriptionStmt.executeQuery();
+
+                if (descriptionRs.next()) {
+                    String description = descriptionRs.getString("opis");
+                    out.writeObject(description != null ? description : "");
+                    out.flush();
+                } else {
+                    out.writeObject("");
+                    out.flush();
+                    logger.warn("Nie znaleziono opisu dla oceny " + grade + " studenta " + studentLogin);
+                }
+            } else {
+                out.writeObject("");
+                out.flush();
+                logger.warn("Nie znaleziono studenta: " + studentLogin);
+            }
+        } catch (SQLException e) {
+            logger.error("Błąd podczas pobierania opisu oceny: ", e);
+            out.writeObject("");
+            out.flush();
+        }
+    }
+
+    private void handleEditGradeAndDescription(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
+        String studentLogin = (String) in.readObject();
+        String oldGrade = (String) in.readObject();
+        String newGrade = (String) in.readObject();
+        String description = (String) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            // Pobierz ID studenta
+            String studentQuery = "SELECT id FROM uzytkownicy WHERE login = ? AND typ_uzytkownika = 'student'";
+            PreparedStatement studentStmt = conn.prepareStatement(studentQuery);
+            studentStmt.setString(1, studentLogin);
+            ResultSet studentRs = studentStmt.executeQuery();
+
+            if (studentRs.next()) {
+                int studentId = studentRs.getInt("id");
+
+                // Aktualizacja oceny i opisu
+                String updateQuery = "UPDATE oceny SET ocena = ?, opis = ? WHERE id_studenta = ? AND ocena = ? LIMIT 1";
+                PreparedStatement updateStmt = conn.prepareStatement(updateQuery);
+                updateStmt.setString(1, newGrade);
+                updateStmt.setString(2, description);
+                updateStmt.setInt(3, studentId);
+                updateStmt.setString(4, oldGrade);
+
+                int rowsUpdated = updateStmt.executeUpdate();
+                if (rowsUpdated > 0) {
+                    out.writeObject(true);
+                    out.flush();
+                    logger.info("Zaktualizowano ocenę z " + oldGrade + " na " + newGrade + " i opis dla studenta " + studentLogin);
+                } else {
+                    out.writeObject(false);
+                    out.flush();
+                    logger.warn("Nie udało się zaktualizować oceny " + oldGrade + " dla studenta " + studentLogin);
+                }
+            } else {
+                out.writeObject(false);
+                out.flush();
+                logger.warn("Nie znaleziono studenta: " + studentLogin);
+            }
+        } catch (SQLException e) {
+            logger.error("Błąd podczas aktualizacji oceny i opisu: ", e);
+            out.writeObject(false);
+            out.flush();
+        }
+    }
+
     private void handleDeleteGrade(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
         String studentLogin = (String) in.readObject();
         String subjectName = (String) in.readObject();
@@ -605,7 +746,10 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
 
     private void handleGetTeacherUsers(ObjectOutputStream out) throws IOException {
         try (Connection conn = DatabaseConnection.getConnection()) {
-            String query = "SELECT login, haslo, id_przedmiotu FROM uzytkownicy WHERE typ_uzytkownika = 'nauczyciel'";
+            String query = "SELECT u.login, u.haslo, p.nazwa_przedmiotu " +
+                    "FROM uzytkownicy u " +
+                    "LEFT JOIN przedmioty p ON u.id_przedmiotu = p.id " +
+                    "WHERE u.typ_uzytkownika = 'nauczyciel'";
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery(query);
 
@@ -614,7 +758,7 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
                 teacherUsers.add(new String[]{
                         rs.getString("login"),
                         rs.getString("haslo"),
-                        rs.getString("id_przedmiotu") == null ? "Brak przedmiotu" : rs.getString("id_przedmiotu")
+                        rs.getString("nazwa_przedmiotu") == null ? "Brak przedmiotu" : rs.getString("nazwa_przedmiotu")
                 });
             }
             out.writeObject(teacherUsers);
@@ -625,6 +769,7 @@ private void handleLogin(ObjectInputStream in, ObjectOutputStream out) throws IO
             out.flush();
         }
     }
+
 
     private void handleDeleteUser(ObjectInputStream in, ObjectOutputStream out) throws IOException, ClassNotFoundException {
         String username = (String) in.readObject();

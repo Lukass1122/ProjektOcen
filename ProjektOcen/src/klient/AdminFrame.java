@@ -68,7 +68,7 @@ public class AdminFrame extends JFrame {
         try {
             List<String[]> teachers = client.getTeacherUsers();
             for (String[] teacher : teachers) {
-                model.addRow(teacher);
+                model.addRow(teacher); // Każdy wiersz zawiera login, hasło i nazwę przedmiotu
             }
         } catch (IOException | ClassNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Błąd podczas pobierania danych o nauczycielach.", "Błąd", JOptionPane.ERROR_MESSAGE);

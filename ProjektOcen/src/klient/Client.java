@@ -150,20 +150,40 @@ public class Client {
         return false;
     }
 
-    public boolean editGrade(String studentLogin, String subjectName, double newGrade) throws IOException, ClassNotFoundException {
-        out.writeObject("editGrade");
+    public boolean editGradeDescription(String student, String grade, String description) throws IOException, ClassNotFoundException {
+        out.writeObject("editGradeDescription");
         out.flush();
-        out.writeObject(studentLogin);
+        out.writeObject(student);
         out.flush();
-        out.writeObject(subjectName);
+        out.writeObject(grade);
+        out.flush();
+        out.writeObject(description);
+        out.flush();
+        return (Boolean) in.readObject();
+    }
+
+    public String getGradeDescription(String student, String grade) throws IOException, ClassNotFoundException {
+        out.writeObject("getGradeDescription");
+        out.flush();
+        out.writeObject(student);
+        out.flush();
+        out.writeObject(grade);
+        out.flush();
+        return (String) in.readObject();
+    }
+
+    public boolean editGradeAndDescription(String student, String oldGrade, String newGrade, String description) throws IOException, ClassNotFoundException {
+        out.writeObject("editGradeAndDescription");
+        out.flush();
+        out.writeObject(student);
+        out.flush();
+        out.writeObject(oldGrade);
         out.flush();
         out.writeObject(newGrade);
         out.flush();
-        Object response = in.readObject();
-        if (response instanceof Boolean) {
-            return (Boolean) response;
-        }
-        return false;
+        out.writeObject(description);
+        out.flush();
+        return (Boolean) in.readObject();
     }
 
     public boolean deleteGrade(String studentLogin, String subjectName) throws IOException, ClassNotFoundException {
