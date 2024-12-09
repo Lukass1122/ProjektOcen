@@ -1,4 +1,4 @@
-UWAGA!!!!!!!!!! PAMIĘTAJ ABY ZMIENIĆ DANE LOGOWANIA W PONIŻSZYCH POLECENIACH !!!!!!!!!!!
+!!!!!!!!!!UWAGA!!!!!!!!!! PAMIĘTAJ ABY ZMIENIĆ DANE LOGOWANIA W PONIŻSZYCH POLECENIACH !!!!!!!!!!!
 
 
 -- Resetowanie bazy danych
@@ -62,3 +62,12 @@ INSERT INTO uzytkownicy (login, haslo, typ_uzytkownika, id_przedmiotu) VALUES
 -- Dodawanie studenta: lukasz
 INSERT INTO uzytkownicy (login, haslo, typ_uzytkownika, id_przedmiotu) VALUES 
 ('lukasz', 'studentpass', 'student', NULL);
+
+-- Dodawanie admina
+ALTER TABLE uzytkownicy MODIFY COLUMN typ_uzytkownika ENUM('student', 'nauczyciel', 'admin') NOT NULL;
+
+INSERT INTO uzytkownicy (login, haslo, typ_uzytkownika, id_przedmiotu)
+VALUES ('admin', 'admin', 'admin', NULL);
+
+-- Dodawanie tabeli z opisami ocen
+ALTER TABLE oceny ADD COLUMN opis TEXT NULL;
