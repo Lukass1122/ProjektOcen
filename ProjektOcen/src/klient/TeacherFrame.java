@@ -129,45 +129,54 @@ public class TeacherFrame extends JFrame {
     }
 
     private void addGrade() {
-        JTextField studentField = new JTextField();
-        JTextField gradeField = new JTextField();
+        int selectedRow = gradesTable.getSelectedRow();
+        int selectedColumn = gradesTable.getSelectedColumn();
 
-        Object[] message = {
-                "Login Studenta:", studentField,
-                "Ocena (1-6):", gradeField
-        };
+        // Sprawdzenie, czy wybrano komórkę w kolumnie ocen
+        if (selectedRow >= 0 && selectedColumn == 1) {
+            String studentLogin = (String) tableModel.getValueAt(selectedRow, 0); // Login studenta
+            JTextField gradeField = new JTextField();
 
-        int option = JOptionPane.showConfirmDialog(this, message, "Dodaj Ocenę", JOptionPane.OK_CANCEL_OPTION);
-        if (option == JOptionPane.OK_OPTION) {
-            String studentLogin = studentField.getText().trim();
-            String gradeStr = gradeField.getText().trim();
+            Object[] message = {
+                    "Login Studenta: " + studentLogin,
+                    "Ocena (1-6):", gradeField
+            };
 
-            if (studentLogin.isEmpty() || gradeStr.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Proszę wprowadzić login studenta i ocenę.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+            int option = JOptionPane.showConfirmDialog(this, message, "Dodaj Ocenę", JOptionPane.OK_CANCEL_OPTION);
+            if (option == JOptionPane.OK_OPTION) {
+                String gradeStr = gradeField.getText().trim();
 
-            try {
-                double grade = Double.parseDouble(gradeStr.replace(",", ".")); // Zamień przecinek na kropkę
-                if (grade < 1.0 || grade > 6.0) {
-                    JOptionPane.showMessageDialog(this, "Ocena musi być w zakresie od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                // Walidacja oceny
+                if (gradeStr.isEmpty()) {
+                    JOptionPane.showMessageDialog(this, "Proszę wprowadzić ocenę.", "Błąd", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
-                boolean success = client.addGrade(studentLogin, subjectId, grade);
-                if (success) {
-                    logger.info("Dodano ocenę " + grade + " dla " + studentLogin + " z " + subjectName);
-                    loadGrades();
-                    JOptionPane.showMessageDialog(this, "Ocena została dodana.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
-                } else {
-                    logger.warn("Nie udało się dodać oceny.");
-                    JOptionPane.showMessageDialog(this, "Nie udało się dodać oceny. Upewnij się, że student istnieje i ma mniej niż 5 ocen z tego przedmiotu.", "Błąd", JOptionPane.ERROR_MESSAGE);
+
+                try {
+                    double grade = Double.parseDouble(gradeStr.replace(",", ".")); // Zamiana przecinka na kropkę
+                    if (grade < 1.0 || grade > 6.0) {
+                        JOptionPane.showMessageDialog(this, "Ocena musi być w zakresie od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
+                    // Wywołanie metody dodawania oceny
+                    boolean success = client.addGrade(studentLogin, subjectId, grade);
+                    if (success) {
+                        logger.info("Dodano ocenę " + grade + " dla " + studentLogin + " z przedmiotu " + subjectName);
+                        loadGrades(); // Odświeżenie tabeli ocen
+                        JOptionPane.showMessageDialog(this, "Ocena została dodana.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                    } else {
+                        JOptionPane.showMessageDialog(this, "Nie udało się dodać oceny. Upewnij się, że student istnieje i ma mniej niż 5 ocen z tego przedmiotu.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                    }
+                } catch (NumberFormatException e) {
+                    JOptionPane.showMessageDialog(this, "Niepoprawna ocena. Użyj liczby od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                } catch (IOException | ClassNotFoundException e) {
+                    logger.error("Błąd podczas dodawania oceny: ", e);
+                    JOptionPane.showMessageDialog(this, "Błąd podczas dodawania oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
                 }
-            } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(this, "Niepoprawna ocena. Użyj liczby od 1 do 6.", "Błąd", JOptionPane.ERROR_MESSAGE);
-            } catch (IOException | ClassNotFoundException e) {
-                logger.error("Błąd podczas dodawania oceny: ", e);
-                JOptionPane.showMessageDialog(this, "Błąd podczas dodawania oceny.", "Błąd", JOptionPane.ERROR_MESSAGE);
             }
+        } else {
+            JOptionPane.showMessageDialog(this, "Proszę wybrać komórkę z ocenami do dodania oceny.", "Informacja", JOptionPane.INFORMATION_MESSAGE);
         }
     }
 
