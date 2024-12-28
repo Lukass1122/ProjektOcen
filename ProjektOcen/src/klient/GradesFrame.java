@@ -1,20 +1,18 @@
 package klient;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.io.IOException;
 import java.net.SocketTimeoutException;
+import java.io.IOException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Widok studenta:
- *  - kolumny: ["Przedmiot", "G1", "G2", "G3", "G4", "G5", "G6"]
- *  - tooltip z opisem oceny w descriptions[row][col-1],
- *  - brak edycji (tylko podgląd).
+ * Student ma 1 wiersz na przedmiot,
+ * a w nim do 6 ocen, opis i ID, ale ID nie wyświetlamy,
+ * tooltip bierzemy z row[X+1].
  */
 public class GradesFrame extends JFrame {
     private static final Logger logger = LogManager.getLogger(GradesFrame.class);
@@ -24,7 +22,8 @@ public class GradesFrame extends JFrame {
 
     private JTable gradesTable;
     private DefaultTableModel tableModel;
-    // descriptions[row][col], col=0..5 => opis G1..G6
+
+    // descriptions[row][0..5]
     private String[][] descriptions;
 
     public GradesFrame(String username) {
@@ -32,7 +31,7 @@ public class GradesFrame extends JFrame {
         try {
             client = new Client("localhost", 12345);
         } catch (IOException e) {
-            logger.error("Błąd połączenia z serwerem: ", e);
+            logger.error("Błąd połączenia z serwerem:", e);
             JOptionPane.showMessageDialog(this, "Nie udało się połączyć z serwerem.", "Błąd", JOptionPane.ERROR_MESSAGE);
             System.exit(1);
         }
@@ -41,6 +40,7 @@ public class GradesFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 500);
         setLocationRelativeTo(null);
+
         initComponents();
         loadGrades();
         setVisible(true);
@@ -55,69 +55,72 @@ public class GradesFrame extends JFrame {
             }
         };
         gradesTable = new JTable(tableModel);
-
         gradesTable.setDefaultRenderer(Object.class, new TooltipCellRenderer());
 
-        JScrollPane scrollPane = new JScrollPane(gradesTable);
-        add(scrollPane, BorderLayout.CENTER);
+        JScrollPane scroll = new JScrollPane(gradesTable);
+        add(scroll, BorderLayout.CENTER);
 
-        JButton logoutButton = new JButton("Wyloguj się");
-        logoutButton.addActionListener(e -> logout());
-        add(logoutButton, BorderLayout.SOUTH);
+        JButton logoutBtn = new JButton("Wyloguj się");
+        logoutBtn.addActionListener(e -> logout());
+        add(logoutBtn, BorderLayout.SOUTH);
     }
 
     private void loadGrades() {
         SwingWorker<Void, Void> worker = new SwingWorker<>() {
-            private Object[][] data;
-            private String errorMessage;
+            Object[][] data;
+            String error;
 
             @Override
             protected Void doInBackground() {
                 try {
                     data = client.getGrades(username);
                 } catch (SocketTimeoutException ex) {
-                    logger.error("Timeout podczas pobierania ocen studenta: ", ex);
-                    errorMessage = "Przekroczono czas oczekiwania na odpowiedź od serwera.";
+                    error = "Przekroczono czas na odpowiedź serwera.";
+                    logger.error("Timeout:", ex);
                 } catch (IOException ex) {
-                    logger.error("Błąd połączenia z serwerem: ", ex);
-                    errorMessage = "Nie udało się połączyć z serwerem.";
+                    error = "Błąd połączenia z serwerem.";
+                    logger.error("IOErr:", ex);
                 } catch (ClassNotFoundException ex) {
-                    logger.error("Błąd podczas odczytu danych z serwera: ", ex);
-                    errorMessage = "Błąd podczas komunikacji z serwerem.";
+                    error = "Błąd odczytu z serwera.";
+                    logger.error("ClassErr:", ex);
                 }
                 return null;
             }
 
             @Override
             protected void done() {
-                if (errorMessage != null) {
-                    JOptionPane.showMessageDialog(GradesFrame.this, errorMessage, "Błąd", JOptionPane.ERROR_MESSAGE);
+                if (error != null) {
+                    JOptionPane.showMessageDialog(GradesFrame.this, error, "Błąd", JOptionPane.ERROR_MESSAGE);
                 } else if (data != null) {
                     tableModel.setRowCount(0);
+
                     descriptions = new String[data.length][6];
 
                     for (int i = 0; i < data.length; i++) {
                         Object[] row = data[i];
-                        // row[0] = przedmiot
-                        // row[1] = grade1, row[2] = desc1
-                        // row[3] = grade2, row[4] = desc2
+                        // row[0] = subjectName
+                        // row[1], row[2], row[3]  => grade1, desc1, id1
+                        // row[4], row[5], row[6]  => grade2, desc2, id2
                         // ...
-                        // row[11] = grade6, row[12] = desc6
+                        // row[16], row[17], row[18] => grade6, desc6, id6
 
-                        String subjectName = row[0] == null ? "" : row[0].toString();
-                        Object[] tableRow = new Object[] {
-                                subjectName,
-                                row[1], row[3], row[5], row[7], row[9], row[11]
-                        };
-                        tableModel.addRow(tableRow);
+                        String subjName = row[0] == null ? "" : row[0].toString();
+                        Object[] tabRow = new Object[7];
+                        tabRow[0] = subjName;
 
-                        // opisy w descriptions[i]
-                        descriptions[i][0] = row[2] == null ? "" : row[2].toString();
-                        descriptions[i][1] = row[4] == null ? "" : row[4].toString();
-                        descriptions[i][2] = row[6] == null ? "" : row[6].toString();
-                        descriptions[i][3] = row[8] == null ? "" : row[8].toString();
-                        descriptions[i][4] = row[10] == null ? "" : row[10].toString();
-                        descriptions[i][5] = row[12] == null ? "" : row[12].toString();
+                        int colIndex = 1;
+                        int dataIndex = 1;
+                        for (int g = 0; g < 6; g++) {
+                            if (dataIndex + 2 < row.length) {
+                                tabRow[colIndex] = row[dataIndex]; // grade
+                                String desc = (row[dataIndex+1] == null) ? "" : row[dataIndex+1].toString();
+                                descriptions[i][g] = desc;
+                            }
+                            dataIndex += 3;
+                            colIndex++;
+                        }
+
+                        tableModel.addRow(tabRow);
                     }
                 }
             }
@@ -126,21 +129,15 @@ public class GradesFrame extends JFrame {
     }
 
     private void logout() {
-        logger.info("Wylogowywanie studenta: " + username);
         try {
             client.close();
         } catch (IOException e) {
-            logger.error("Błąd zamykania połączenia: ", e);
+            logger.error("Błąd zamykania:", e);
         }
         dispose();
         new LoginFrame();
     }
 
-    /**
-     * Tooltip renderer:
-     *  - kolumna 0 = "Przedmiot" -> brak tooltipu,
-     *  - kolumny 1..6 => descriptions[row][col-1]
-     */
     private class TooltipCellRenderer extends DefaultTableCellRenderer {
         @Override
         public Component getTableCellRendererComponent(

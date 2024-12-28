@@ -4,16 +4,17 @@ import common.AuthenticationResponse;
 import java.io.*;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Klasa Client obsługuje komunikację z serwerem (ClientHandler).
- * Wszelkie metody typu "addGrade", "getTeacherGrades", "registerUser" itp.
- * wysyłają najpierw "akcję" (np. "addGrade"), a następnie potrzebne parametry.
- * Odpowiedzi są odbierane z serwera i zwracane do wywołującego.
+ * Klasa Client: obsługa komunikacji z serwerem (ClientHandler).
+ *
+ * Najważniejsze NOWE metody:
+ *  - editGradeAndDescriptionById(gradeId, newGrade, newDesc)
+ *  - deleteGradeById(gradeId)
  */
 public class Client {
     private static final Logger logger = LogManager.getLogger(Client.class);
@@ -22,22 +23,16 @@ public class Client {
     private ObjectOutputStream out;
     private ObjectInputStream in;
 
-    /**
-     * Konstruktor: łączy się z serwerem na dany host i port.
-     * Ustawia timeout 10 sekund (socket.setSoTimeout(10000)).
-     */
     public Client(String host, int port) throws IOException {
         socket = new Socket(host, port);
-        // Timeout na odpowiedź serwera – możesz usunąć lub zmienić
+        // Timeout 10 sek. – można usunąć lub zmienić
         socket.setSoTimeout(10000);
         out = new ObjectOutputStream(socket.getOutputStream());
         in = new ObjectInputStream(socket.getInputStream());
         logger.info("Połączono z serwerem " + host + ":" + port);
     }
 
-    // =====================
-    // 1) Logowanie
-    // =====================
+    // ---------------- LOGIN ----------------
     public AuthenticationResponse login(String username, String password)
             throws IOException, ClassNotFoundException {
         out.writeObject("login");
@@ -49,34 +44,56 @@ public class Client {
         out.writeObject(password);
         out.flush();
 
-        // Serwer zwraca obiekt AuthenticationResponse
         return (AuthenticationResponse) in.readObject();
     }
 
-    // =====================
-    // 2) Pobranie ID użytkownika (serwer odczytuje to zaraz po login)
-    //    i ewentualnie subjectId (dla nauczyciela).
-    // =====================
     public int getUserId() throws IOException {
         return in.readInt();
     }
 
     public Integer getSubjectId() throws IOException, ClassNotFoundException {
-        Object response = in.readObject();
-        if (response instanceof Integer) {
-            return (Integer) response;
+        Object resp = in.readObject();
+        if (resp instanceof Integer) {
+            return (Integer) resp;
         }
         return null;
     }
 
-    // =====================
-    // 3) Metody do obsługi ocen
-    // =====================
+    // ---------------- GET TEACHER GRADES ----------------
     /**
-     * Zwraca oceny studenta w formacie:
-     *   [ [subjectName, grade1, desc1, grade2, desc2, ... grade6, desc6],
-     *     [subjectName2, ... ],
-     *     ... ]
+     * Zwraca tablicę 2D, gdzie każdy wiersz ma 19 elementów:
+     *  [ studentLogin,
+     *    grade1, desc1, id1,
+     *    grade2, desc2, id2,
+     *    ...,
+     *    grade6, desc6, id6 ]
+     */
+    public Object[][] getTeacherGrades(int teacherId, int subjectId)
+            throws IOException, ClassNotFoundException {
+        out.writeObject("getTeacherGrades");
+        out.flush();
+
+        out.writeInt(teacherId);
+        out.flush();
+
+        out.writeInt(subjectId);
+        out.flush();
+
+        Object resp = in.readObject();
+        if (resp instanceof Object[][]) {
+            return (Object[][]) resp;
+        }
+        return new Object[0][0];
+    }
+
+    // ---------------- GET GRADES (STUDENT) ----------------
+    /**
+     * Zwraca tablicę 2D, gdzie każdy wiersz ma 19 elementów:
+     *  [ subjectName,
+     *    grade1, desc1, id1,
+     *    grade2, desc2, id2,
+     *    ...,
+     *    grade6, desc6, id6 ]
      */
     public Object[][] getGrades(String username)
             throws IOException, ClassNotFoundException {
@@ -93,34 +110,8 @@ public class Client {
         return new Object[0][0];
     }
 
-    /**
-     * Zwraca oceny dla nauczyciela w formacie:
-     *   [ [studentLogin, grade1, desc1, grade2, desc2, ..., grade6, desc6],
-     *     [studentLogin2, ... ],
-     *     ... ]
-     */
-    public Object[][] getTeacherGrades(int teacherId, int subjectId)
-            throws IOException, ClassNotFoundException {
-        out.writeObject("getTeacherGrades");
-        out.flush();
-
-        out.writeInt(teacherId);
-        out.flush();
-
-        out.writeInt(subjectId);
-        out.flush();
-
-        Object response = in.readObject();
-        if (response instanceof Object[][]) {
-            return (Object[][]) response;
-        }
-        return new Object[0][0];
-    }
-
-    /**
-     * Dodaje nową ocenę (bez opisu) danemu studentowi na dany przedmiot.
-     */
-    public boolean addGrade(String studentLogin, int subjectId, double grade)
+    // ---------------- ADD GRADE (bez opisu) ----------------
+    public boolean addGrade(String studentLogin, int subjectId, int gradeValue)
             throws IOException, ClassNotFoundException {
         out.writeObject("addGrade");
         out.flush();
@@ -131,36 +122,7 @@ public class Client {
         out.writeInt(subjectId);
         out.flush();
 
-        out.writeObject(grade);
-        out.flush();
-
-        Object response = in.readObject();
-        if (response instanceof Boolean) {
-            return (Boolean) response;
-        }
-        return false;
-    }
-
-    /**
-     * Edytuje ocenę: zamienia starą ocenę (oldGrade) na nową (newGrade)
-     * i ustawia nowy opis (description).
-     * Uwaga: W serwerze jest to dość uproszczone (szuka "pierwszej" oceny o wartości oldGrade).
-     */
-    public boolean editGradeAndDescription(String student, String oldGrade, String newGrade, String description)
-            throws IOException, ClassNotFoundException {
-        out.writeObject("editGradeAndDescription");
-        out.flush();
-
-        out.writeObject(student);
-        out.flush();
-
-        out.writeObject(oldGrade);
-        out.flush();
-
-        out.writeObject(newGrade);
-        out.flush();
-
-        out.writeObject(description);
+        out.writeObject((double) gradeValue);
         out.flush();
 
         Object resp = in.readObject();
@@ -170,21 +132,19 @@ public class Client {
         return false;
     }
 
-    /**
-     * Usuwa konkretną ocenę (double grade) dla studenta i przedmiotu.
-     */
-    public boolean deleteSpecificGrade(String studentLogin, Integer subjectId, double grade)
+    // ---------------- EDIT GRADE BY ID (NOWE) ----------------
+    public boolean editGradeAndDescriptionById(int gradeId, int newGrade, String newDesc)
             throws IOException, ClassNotFoundException {
-        out.writeObject("deleteSpecificGrade");
+        out.writeObject("editGradeAndDescriptionById");
         out.flush();
 
-        out.writeObject(studentLogin);
+        out.writeInt(gradeId);
         out.flush();
 
-        out.writeInt(subjectId);
+        out.writeInt(newGrade);
         out.flush();
 
-        out.writeObject(grade);
+        out.writeObject(newDesc);
         out.flush();
 
         Object response = in.readObject();
@@ -194,106 +154,23 @@ public class Client {
         return false;
     }
 
-    /**
-     * Usuwa WSZYSTKIE oceny danego studenta z konkretnego przedmiotu.
-     * (Jeśli w ogóle masz tę metodę w serwerze.)
-     */
-    public boolean deleteGrade(String studentLogin, String subjectName)
+    // ---------------- DELETE GRADE BY ID (NOWE) ----------------
+    public boolean deleteGradeById(int gradeId)
             throws IOException, ClassNotFoundException {
-        out.writeObject("deleteGrade");
+        out.writeObject("deleteGradeById");
         out.flush();
 
-        out.writeObject(studentLogin);
-        out.flush();
-
-        out.writeObject(subjectName);
-        out.flush();
-
-        Object response = in.readObject();
-        if (response instanceof Boolean) {
-            return (Boolean) response;
-        }
-        return false;
-    }
-
-    // =====================
-    // 4) Obsługa przedmiotów
-    // =====================
-    public boolean addSubject(String subjectName)
-            throws IOException, ClassNotFoundException {
-        out.writeObject("addSubject");
-        out.flush();
-
-        out.writeObject(subjectName);
-        out.flush();
-
-        Object response = in.readObject();
-        if (response instanceof Boolean) {
-            return (Boolean) response;
-        }
-        return false;
-    }
-
-    /**
-     * Pobiera listę wszystkich przedmiotów (List<String>).
-     */
-    public List<String> getSubjects()
-            throws IOException, ClassNotFoundException {
-        out.writeObject("getSubjects");
-        out.flush();
-
-        Object response = in.readObject();
-        if (response instanceof List<?>) {
-            // Bezpieczny cast
-            List<?> genericList = (List<?>) response;
-            List<String> result = new ArrayList<>();
-            for (Object obj : genericList) {
-                result.add(obj.toString());
-            }
-            return result;
-        }
-        return new ArrayList<>();
-    }
-
-    /**
-     * Pobiera ID przedmiotu na bazie jego nazwy.
-     */
-    public Integer getSubjectIdByName(String subjectName)
-            throws IOException, ClassNotFoundException {
-        out.writeObject("getSubjectId");
-        out.flush();
-
-        out.writeObject(subjectName);
-        out.flush();
-
-        Object response = in.readObject();
-        if (response instanceof Integer) {
-            return (Integer) response;
-        }
-        return null;
-    }
-
-    /**
-     * Pobiera nazwę przedmiotu z serwera na bazie subjectId.
-     */
-    public String getSubjectName(int subjectId)
-            throws IOException, ClassNotFoundException {
-        out.writeObject("getSubjectName");
-        out.flush();
-
-        out.writeInt(subjectId);
+        out.writeInt(gradeId);
         out.flush();
 
         Object resp = in.readObject();
-        if (resp instanceof String) {
-            return (String) resp;
+        if (resp instanceof Boolean) {
+            return (Boolean) resp;
         }
-        return null;
+        return false;
     }
 
-    // =====================
-    // 5) Rejestracja użytkownika, pobieranie listy users
-    // =====================
+    // ---------------- REGISTER USER (opcjonalnie) ----------------
     public boolean registerUser(String username, String password, String userType, Integer subjectId)
             throws IOException, ClassNotFoundException {
         out.writeObject("register");
@@ -308,17 +185,64 @@ public class Client {
         out.writeObject(userType);
         out.flush();
 
-        // Jeśli nauczyciel, wysyłamy subjectId
         if ("nauczyciel".equals(userType) && subjectId != null) {
             out.writeObject(subjectId);
             out.flush();
         }
 
-        Object response = in.readObject();
-        if (response instanceof Boolean) {
-            return (Boolean) response;
+        Object resp = in.readObject();
+        if (resp instanceof Boolean) {
+            return (Boolean) resp;
         }
         return false;
+    }
+
+    // ---------------- GET SUBJECT / USER LISTS ----------------
+    public String getSubjectName(int subjectId)
+            throws IOException, ClassNotFoundException {
+        out.writeObject("getSubjectName");
+        out.flush();
+
+        out.writeInt(subjectId);
+        out.flush();
+
+        Object r = in.readObject();
+        if (r instanceof String) {
+            return (String) r;
+        }
+        return null;
+    }
+
+    public Integer getSubjectIdByName(String subjName)
+            throws IOException, ClassNotFoundException {
+        out.writeObject("getSubjectId");
+        out.flush();
+
+        out.writeObject(subjName);
+        out.flush();
+
+        Object resp = in.readObject();
+        if (resp instanceof Integer) {
+            return (Integer) resp;
+        }
+        return null;
+    }
+
+    public List<String> getSubjects()
+            throws IOException, ClassNotFoundException {
+        out.writeObject("getSubjects");
+        out.flush();
+
+        Object r = in.readObject();
+        if (r instanceof List) {
+            List<?> l = (List<?>) r;
+            List<String> subjects = new ArrayList<>();
+            for (Object o : l) {
+                subjects.add(o.toString());
+            }
+            return subjects;
+        }
+        return new ArrayList<>();
     }
 
     public List<String[]> getStudentUsers()
@@ -326,9 +250,9 @@ public class Client {
         out.writeObject("getStudentUsers");
         out.flush();
 
-        Object response = in.readObject();
-        if (response instanceof List) {
-            return (List<String[]>) response;
+        Object r = in.readObject();
+        if (r instanceof List) {
+            return (List<String[]>) r;
         }
         return new ArrayList<>();
     }
@@ -338,17 +262,15 @@ public class Client {
         out.writeObject("getTeacherUsers");
         out.flush();
 
-        Object response = in.readObject();
-        if (response instanceof List) {
-            return (List<String[]>) response;
+        Object r = in.readObject();
+        if (r instanceof List) {
+            return (List<String[]>) r;
         }
         return new ArrayList<>();
     }
 
-    // =====================
-    // 6) Edycja/usunięcie użytkownika
-    // =====================
-    public boolean updateUserPassword(String username, String newPassword)
+    // ---------------- UPDATE / DELETE USER ----------------
+    public boolean updateUserPassword(String username, String newPass)
             throws IOException, ClassNotFoundException {
         out.writeObject("updateUserPassword");
         out.flush();
@@ -356,12 +278,12 @@ public class Client {
         out.writeObject(username);
         out.flush();
 
-        out.writeObject(newPassword);
+        out.writeObject(newPass);
         out.flush();
 
-        Object resp = in.readObject();
-        if (resp instanceof Boolean) {
-            return (Boolean) resp;
+        Object r = in.readObject();
+        if (r instanceof Boolean) {
+            return (Boolean) r;
         }
         return false;
     }
@@ -374,16 +296,14 @@ public class Client {
         out.writeObject(username);
         out.flush();
 
-        Object resp = in.readObject();
-        if (resp instanceof Boolean) {
-            return (Boolean) resp;
+        Object r = in.readObject();
+        if (r instanceof Boolean) {
+            return (Boolean) r;
         }
         return false;
     }
 
-    // =====================
-    // 7) Zamknięcie połączenia
-    // =====================
+    // ---------------- CLOSE ----------------
     public void close() throws IOException {
         socket.close();
         logger.info("Połączenie z serwerem zamknięte.");
