@@ -1,6 +1,11 @@
 package serwer;
 
-public class User {
+import java.io.Serializable;
+
+/**
+ * Klasa User reprezentuje użytkownika systemu.
+ */
+public class User implements Serializable {
     private int id;
     private String login;
     private String userType; // "student", "nauczyciel", "admin"
@@ -28,8 +33,7 @@ public class User {
         this.albumNr = albumNr;
     }
 
-    // Gettery i settery
-
+    // Gettery
     public int getId() {
         return id;
     }
@@ -70,6 +74,7 @@ public class User {
         return albumNr;
     }
 
+    // Settery (opcjonalne, w zależności od potrzeb)
     public void setPassword(String newPassword) {
         // Implementacja zmiany hasła
     }

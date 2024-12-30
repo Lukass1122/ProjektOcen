@@ -11,16 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Kompletna klasa ClientHandler.
- * Obsługuje wszystkie akcje:
- *  - login, register,
- *  - getTeacherGrades, getGrades,
- *  - addGrade, editGradeAndDescriptionById, deleteGradeById,
- *  - getUserDetails, updateUserDetails,
- *  - getStudentUsers, getTeacherUsers,
- *  - getSubjects, getSubjectId, getSubjectName,
- *  - updateUserPassword, deleteUser,
- *  - authenticateUser (używane w handleLogin).
+ * Klasa ClientHandler obsługuje połączenia z klientami.
  */
 public class ClientHandler implements Runnable {
     private static final Logger logger = LogManager.getLogger(ClientHandler.class);
@@ -244,6 +235,7 @@ public class ClientHandler implements Runnable {
     // ========================= 3) handleGetTeacherGrades =========================
     /**
      * Dla nauczyciela: 19 kolumn => [studentLogin, grade1, desc1, id1, grade2, desc2, id2, ..., grade6, desc6, id6].
+     * Modyfikacja: Zwrot wszystkich studentów oraz ich ocen dla danego przedmiotu i nauczyciela (jeśli istnieją).
      */
     private void handleGetTeacherGrades(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
@@ -251,12 +243,8 @@ public class ClientHandler implements Runnable {
         int subjectId = in.readInt();
 
         try (Connection conn = DatabaseConnection.getConnection()) {
-            String sqlStud = "SELECT u.id, u.login FROM uzytkownicy u " +
-                    "JOIN oceny o ON u.id = o.id_studenta " +
-                    "WHERE o.id_przedmiotu=? AND o.id_nauczyciela=?";
+            String sqlStud = "SELECT u.id, u.login FROM uzytkownicy u WHERE u.typ_uzytkownika = 'student'";
             PreparedStatement pstStud = conn.prepareStatement(sqlStud);
-            pstStud.setInt(1, subjectId);
-            pstStud.setInt(2, teacherId);
             ResultSet rsStud = pstStud.executeQuery();
 
             List<Object[]> result = new ArrayList<>();
@@ -265,15 +253,16 @@ public class ClientHandler implements Runnable {
                 String studentLogin = rsStud.getString("login");
 
                 String gradesSql = """
-                  SELECT id, ocena, IFNULL(opis,'') AS opis
-                  FROM oceny
-                  WHERE id_studenta=? AND id_przedmiotu=?
-                  ORDER BY id ASC
+                  SELECT o.id, o.ocena, IFNULL(o.opis, '') AS opis
+                  FROM oceny o
+                  WHERE o.id_studenta = ? AND o.id_przedmiotu = ? AND o.id_nauczyciela = ?
+                  ORDER BY o.id ASC
                   LIMIT 6
                 """;
                 PreparedStatement pstGrades = conn.prepareStatement(gradesSql);
                 pstGrades.setInt(1, studentId);
                 pstGrades.setInt(2, subjectId);
+                pstGrades.setInt(3, teacherId);
                 ResultSet rsGrades = pstGrades.executeQuery();
 
                 Object[] row = new Object[19];
@@ -286,14 +275,14 @@ public class ClientHandler implements Runnable {
                         int gradeVal = rsGrades.getInt("ocena");
                         String opis = rsGrades.getString("opis");
 
-                        row[idx] = gradeVal;
+                        row[idx] = gradeVal != 0 ? gradeVal : "";
                         row[idx + 1] = opis;
                         row[idx + 2] = gradeId;
                     } else {
                         // Uzupełnienie brakujących ocen wartościami domyślnymi
-                        row[idx] = 0;   // gradeVal
-                        row[idx + 1] = "";  // opis
-                        row[idx + 2] = 0;   // gradeId
+                        row[idx] = "";
+                        row[idx + 1] = "";
+                        row[idx + 2] = 0;
                     }
                     idx += 3;
                 }
@@ -346,10 +335,10 @@ public class ClientHandler implements Runnable {
                 String subjName = rsSubj.getString("nazwa_przedmiotu");
 
                 String gradSql = """
-                  SELECT id, ocena, IFNULL(opis,'') AS opis
-                  FROM oceny
-                  WHERE id_studenta=? AND id_przedmiotu=?
-                  ORDER BY id ASC
+                  SELECT o.id, o.ocena, IFNULL(o.opis, '') AS opis
+                  FROM oceny o
+                  WHERE o.id_studenta = ? AND o.id_przedmiotu = ?
+                  ORDER BY o.id ASC
                   LIMIT 6
                 """;
                 PreparedStatement pstG = conn.prepareStatement(gradSql);
@@ -367,14 +356,14 @@ public class ClientHandler implements Runnable {
                         int gradeVal = rsG.getInt("ocena");
                         String opis = rsG.getString("opis");
 
-                        row[idx] = gradeVal;
+                        row[idx] = gradeVal != 0 ? gradeVal : "";
                         row[idx + 1] = opis;
                         row[idx + 2] = gradeId;
                     } else {
                         // Uzupełnienie brakujących ocen wartościami domyślnymi
-                        row[idx] = 0;   // gradeVal
-                        row[idx + 1] = "";  // opis
-                        row[idx + 2] = 0;   // gradeId
+                        row[idx] = "";
+                        row[idx + 1] = "";
+                        row[idx + 2] = 0;
                     }
                     idx += 3;
                 }
@@ -438,11 +427,12 @@ public class ClientHandler implements Runnable {
                 return;
             }
 
-            // Sprawdź liczbę ocen dla studenta i przedmiotu
-            String sqlCount = "SELECT COUNT(*) FROM oceny WHERE id_studenta=? AND id_przedmiotu=?";
+            // Sprawdź liczbę ocen dla studenta i przedmiotu przez tego nauczyciela
+            String sqlCount = "SELECT COUNT(*) FROM oceny WHERE id_studenta=? AND id_przedmiotu=? AND id_nauczyciela=?";
             PreparedStatement pstCount = conn.prepareStatement(sqlCount);
             pstCount.setInt(1, studId);
             pstCount.setInt(2, subjectId);
+            pstCount.setInt(3, teacherId);
             ResultSet rsCount = pstCount.executeQuery();
             if (rsCount.next()) {
                 int count = rsCount.getInt(1);
@@ -632,7 +622,7 @@ public class ClientHandler implements Runnable {
             String sql = """
               SELECT u.login, u.haslo, p.nazwa_przedmiotu
               FROM uzytkownicy u
-              LEFT JOIN przedmioty p ON u.id_przedmiotu=p.id
+              LEFT JOIN przedmioty p ON u.id_przedmiotu = p.id
               WHERE u.typ_uzytkownika='nauczyciel'
             """;
             Statement st = conn.createStatement();
