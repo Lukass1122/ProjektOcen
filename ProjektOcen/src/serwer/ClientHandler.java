@@ -11,17 +11,16 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * Finalny, kompletny kod ClientHandler,
- * z obsługą:
+ * Kompletna klasa ClientHandler.
+ * Obsługuje wszystkie akcje:
  *  - login, register,
- *  - getGrades (z teacherLogin),
- *  - getTeacherGrades,
+ *  - getTeacherGrades, getGrades,
  *  - addGrade, editGradeAndDescriptionById, deleteGradeById,
  *  - getUserDetails, updateUserDetails,
  *  - getStudentUsers, getTeacherUsers,
  *  - getSubjects, getSubjectId, getSubjectName,
  *  - updateUserPassword, deleteUser,
- *  - authenticateUser.
+ *  - authenticateUser (używane w handleLogin).
  */
 public class ClientHandler implements Runnable {
     private static final Logger logger = LogManager.getLogger(ClientHandler.class);
@@ -38,14 +37,14 @@ public class ClientHandler implements Runnable {
                 ObjectOutputStream out = new ObjectOutputStream(clientSocket.getOutputStream());
                 ObjectInputStream in = new ObjectInputStream(clientSocket.getInputStream());
         ) {
-            logger.info("Rozpoczęto obsługę klienta: " + clientSocket.getInetAddress());
+            logger.info("Obsługa klienta: " + clientSocket.getInetAddress());
             handleClient(in, out);
         } catch (IOException e) {
             logger.error("Błąd komunikacji z klientem:", e);
         } finally {
             try {
                 clientSocket.close();
-                logger.info("Zakończono połączenie z klientem: " + clientSocket.getInetAddress());
+                logger.info("Zakończono połączenie: " + clientSocket.getInetAddress());
             } catch (IOException e) {
                 logger.error("Nie udało się zamknąć połączenia:", e);
             }
@@ -62,61 +61,77 @@ public class ClientHandler implements Runnable {
                     case "login":
                         handleLogin(in, out);
                         break;
+
                     case "register":
                         handleRegister(in, out);
                         break;
+
                     case "getTeacherGrades":
                         handleGetTeacherGrades(in, out);
                         break;
+
                     case "getGrades":
                         handleGetGrades(in, out);
                         break;
+
                     case "addGrade":
                         handleAddGrade(in, out);
                         break;
+
                     case "editGradeAndDescriptionById":
                         handleEditGradeAndDescriptionById(in, out);
                         break;
+
                     case "deleteGradeById":
                         handleDeleteGradeById(in, out);
                         break;
+
                     case "getUserDetails":
                         handleGetUserDetails(in, out);
                         break;
+
                     case "updateUserDetails":
                         handleUpdateUserDetails(in, out);
                         break;
+
                     case "deleteUser":
                         handleDeleteUser(in, out);
                         break;
+
                     case "getStudentUsers":
                         handleGetStudentUsers(out);
                         break;
+
                     case "getTeacherUsers":
                         handleGetTeacherUsers(out);
                         break;
+
                     case "getSubjects":
                         handleGetSubjects(in, out);
                         break;
+
                     case "getSubjectId":
                         handleGetSubjectId(in, out);
                         break;
+
                     case "getSubjectName":
                         handleGetSubjectName(in, out);
                         break;
+
                     case "updateUserPassword":
                         handleUpdateUserPassword(in, out);
                         break;
+
                     default:
                         logger.warn("Nieznana akcja: " + action);
                 }
             }
         } catch (IOException | ClassNotFoundException e) {
-            logger.error("Błąd podczas obsługi klienta:", e);
+            logger.error("Błąd obsługi klienta:", e);
         }
     }
 
-    // ======================== LOGIN ============================
+    // ========================= 1) handleLogin =========================
     private void handleLogin(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         String username = (String) in.readObject();
@@ -136,16 +151,17 @@ public class ClientHandler implements Runnable {
                 out.writeObject(null);
             }
             out.flush();
+            logger.info("Użytkownik " + username + " zalogowany jako " + user.getUserType());
         } else {
             out.writeObject(new AuthenticationResponse(false, null));
             out.flush();
+            logger.warn("Niepoprawne dane logowania dla " + username);
         }
     }
 
-    // ======================== REGISTER =========================
+    // ========================= 2) handleRegister =========================
     /**
-     * Rejestracja z polami imie, nazwisko, miejsce, telefon, pesel,
-     * plus generowanie album_nr (6 cyfr).
+     * Rejestracja z polami (imie, nazwisko, miejsce, telefon, pesel) + automatyczny album_nr.
      */
     private void handleRegister(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
@@ -174,11 +190,11 @@ public class ClientHandler implements Runnable {
             if (rsC.next()) {
                 out.writeObject(false);
                 out.flush();
-                logger.warn("Rejestracja - login zajęty: " + username);
+                logger.warn("Rejestracja: login zajęty=" + username);
                 return;
             }
 
-            // Generujemy album
+            // Generujemy unikalny album
             String albumNr = generateUniqueAlbum(conn);
 
             String sqlIns = """
@@ -210,7 +226,7 @@ public class ClientHandler implements Runnable {
 
             out.writeObject(true);
             out.flush();
-            logger.info("Zarejestrowano nowego usera: " + username);
+            logger.info("Rejestracja OK dla " + username);
         } catch (SQLException e) {
             logger.error("Błąd SQL w handleRegister:", e);
             out.writeObject(false);
@@ -233,101 +249,13 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // ======================== GET GRADES (dla studenta) =========================
+    // ========================= 3) handleGetTeacherGrades =========================
     /**
-     * Zwraca 8 kolumn: [ teacherLogin, subjectName, g1..g6 ]
-     */
-    private void handleGetGrades(ObjectInputStream in, ObjectOutputStream out)
-            throws IOException, ClassNotFoundException {
-
-        String studentLogin = (String) in.readObject();
-
-        try (Connection conn = DatabaseConnection.getConnection()) {
-            // Znajdź ID studenta
-            String sqlStud = """
-              SELECT id
-              FROM uzytkownicy
-              WHERE login=? AND typ_uzytkownika='student'
-            """;
-            PreparedStatement pstS = conn.prepareStatement(sqlStud);
-            pstS.setString(1, studentLogin);
-            ResultSet rsS = pstS.executeQuery();
-            if (!rsS.next()) {
-                out.writeObject(new Object[0][0]);
-                out.flush();
-                return;
-            }
-            int studentId = rsS.getInt("id");
-
-            // Join przedmioty + nauczyciel
-            String sqlJoin = """
-              SELECT p.id AS pid,
-                     p.nazwa_przedmiotu AS subjName,
-                     u.login AS teacherLogin
-              FROM przedmioty p
-              LEFT JOIN uzytkownicy u
-                ON u.id_przedmiotu=p.id
-                AND u.typ_uzytkownika='nauczyciel'
-            """;
-            Statement st = conn.createStatement();
-            ResultSet rsJoin = st.executeQuery(sqlJoin);
-
-            List<Object[]> result = new ArrayList<>();
-
-            while (rsJoin.next()) {
-                int subjectId = rsJoin.getInt("pid");
-                String subjectName = rsJoin.getString("subjName");
-                String teacherLogin = rsJoin.getString("teacherLogin");
-                if (teacherLogin == null) teacherLogin = "Brak-nauczyciela";
-
-                // do 6 ocen
-                String sqlGrades = """
-                  SELECT ocena
-                  FROM oceny
-                  WHERE id_studenta=? AND id_przedmiotu=?
-                  ORDER BY id ASC
-                  LIMIT 6
-                """;
-                PreparedStatement pstG = conn.prepareStatement(sqlGrades);
-                pstG.setInt(1, studentId);
-                pstG.setInt(2, subjectId);
-                ResultSet rsG = pstG.executeQuery();
-
-                Object[] row = new Object[8];
-                row[0] = teacherLogin;
-                row[1] = subjectName;
-
-                int idx = 2;
-                while (rsG.next() && idx<=7) {
-                    row[idx] = rsG.getInt("ocena");
-                    idx++;
-                }
-
-                result.add(row);
-            }
-
-            Object[][] data = new Object[result.size()][8];
-            for (int i=0; i<result.size(); i++) {
-                data[i] = result.get(i);
-            }
-
-            out.writeObject(data);
-            out.flush();
-
-        } catch (SQLException e) {
-            logger.error("Błąd w handleGetGrades:", e);
-            out.writeObject(new Object[0][0]);
-            out.flush();
-        }
-    }
-
-    // ======================== GET TEACHER GRADES =========================
-    /**
-     * Zwraca 7 kolumn: [studentLogin, g1..g6].
+     * Dla nauczyciela: 19 kolumn => [student, grade1, desc1, id1, grade2, desc2, id2, ..., grade6, desc6, id6].
      */
     private void handleGetTeacherGrades(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
-        int teacherId = in.readInt();
+        int teacherId = in.readInt(); // ewentualnie do weryfikacji
         int subjectId = in.readInt();
 
         try (Connection conn = DatabaseConnection.getConnection()) {
@@ -340,35 +268,49 @@ public class ClientHandler implements Runnable {
                 int studentId = rsStud.getInt("id");
                 String studentLogin = rsStud.getString("login");
 
-                String sqlG = """
-                  SELECT ocena
+                String gradesSql = """
+                  SELECT id, ocena, IFNULL(opis,'') AS opis
                   FROM oceny
                   WHERE id_studenta=? AND id_przedmiotu=?
                   ORDER BY id ASC
                   LIMIT 6
                 """;
-                PreparedStatement pstG = conn.prepareStatement(sqlG);
-                pstG.setInt(1, studentId);
-                pstG.setInt(2, subjectId);
-                ResultSet rsG = pstG.executeQuery();
+                PreparedStatement pst = conn.prepareStatement(gradesSql);
+                pst.setInt(1, studentId);
+                pst.setInt(2, subjectId);
+                ResultSet rsG = pst.executeQuery();
 
-                Object[] row = new Object[7];
-                row[0] = studentLogin; // student
-                int idx=1;
-                while (rsG.next() && idx<=6) {
-                    row[idx] = rsG.getInt("ocena");
-                    idx++;
+                Object[] row = new Object[19];
+                row[0] = studentLogin;
+
+                int idx = 1;
+                for (int g = 0; g < 6; g++) {
+                    if (rsG.next()) {
+                        int gradeId = rsG.getInt("id");
+                        int gradeVal = rsG.getInt("ocena");
+                        String opis = rsG.getString("opis");
+
+                        row[idx]   = gradeVal;
+                        row[idx+1] = opis;
+                        row[idx+2] = gradeId;
+                    } else {
+                        // Uzupełnienie brakujących ocen wartościami domyślnymi
+                        row[idx]   = 0;   // gradeVal
+                        row[idx+1] = "";  // opis
+                        row[idx+2] = 0;   // gradeId
+                    }
+                    idx += 3;
                 }
                 result.add(row);
             }
 
-            Object[][] data = new Object[result.size()][7];
-            for (int i=0; i<result.size(); i++) {
+            Object[][] data = new Object[result.size()][19];
+            for (int i = 0; i < result.size(); i++) {
                 data[i] = result.get(i);
             }
             out.writeObject(data);
             out.flush();
-
+            logger.info("Wysłano teacherGrades: " + data.length + " wierszy.");
         } catch (SQLException e) {
             logger.error("Błąd w handleGetTeacherGrades:", e);
             out.writeObject(null);
@@ -376,7 +318,87 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // ======================== ADD GRADE =========================
+    // ========================= 4) handleGetGrades =========================
+    /**
+     * Dla studenta: 19 kolumn => [subjectName, grade1, desc1, id1, ..., grade6, desc6, id6].
+     */
+    private void handleGetGrades(ObjectInputStream in, ObjectOutputStream out)
+            throws IOException, ClassNotFoundException {
+        String username = (String) in.readObject();
+
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            // Id studenta
+            String studSql = "SELECT id FROM uzytkownicy WHERE login=? AND typ_uzytkownika='student'";
+            PreparedStatement pstS = conn.prepareStatement(studSql);
+            pstS.setString(1, username);
+            ResultSet rsS = pstS.executeQuery();
+            if (!rsS.next()) {
+                out.writeObject(new Object[0][0]);
+                out.flush();
+                return;
+            }
+            int studentId = rsS.getInt("id");
+
+            String subjSql = "SELECT id, nazwa_przedmiotu FROM przedmioty";
+            Statement st = conn.createStatement();
+            ResultSet rsSubj = st.executeQuery(subjSql);
+
+            List<Object[]> result = new ArrayList<>();
+            while (rsSubj.next()) {
+                int sid = rsSubj.getInt("id");
+                String subjName = rsSubj.getString("nazwa_przedmiotu");
+
+                String gradSql = """
+                  SELECT id, ocena, IFNULL(opis,'') AS opis
+                  FROM oceny
+                  WHERE id_studenta=? AND id_przedmiotu=?
+                  ORDER BY id ASC
+                  LIMIT 6
+                """;
+                PreparedStatement pstG = conn.prepareStatement(gradSql);
+                pstG.setInt(1, studentId);
+                pstG.setInt(2, sid);
+                ResultSet rsG = pstG.executeQuery();
+
+                Object[] row = new Object[19];
+                row[0] = subjName;
+
+                int idx = 1;
+                for (int g = 0; g < 6; g++) {
+                    if (rsG.next()) {
+                        int gradeId = rsG.getInt("id");
+                        int gradeVal = rsG.getInt("ocena");
+                        String opis = rsG.getString("opis");
+
+                        row[idx]   = gradeVal;
+                        row[idx+1] = opis;
+                        row[idx+2] = gradeId;
+                    } else {
+                        // Uzupełnienie brakujących ocen wartościami domyślnymi
+                        row[idx]   = 0;   // gradeVal
+                        row[idx+1] = "";  // opis
+                        row[idx+2] = 0;   // gradeId
+                    }
+                    idx += 3;
+                }
+                result.add(row);
+            }
+
+            Object[][] data = new Object[result.size()][19];
+            for (int i = 0; i < result.size(); i++) {
+                data[i] = result.get(i);
+            }
+            out.writeObject(data);
+            out.flush();
+            logger.info("Wysłano studentGrades: " + data.length + " wierszy.");
+        } catch (SQLException e) {
+            logger.error("Błąd w handleGetGrades:", e);
+            out.writeObject(new Object[0][0]);
+            out.flush();
+        }
+    }
+
+    // ========================= 5) handleAddGrade =========================
     private void handleAddGrade(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         String studentLogin = (String) in.readObject();
@@ -384,7 +406,7 @@ public class ClientHandler implements Runnable {
         double gradeVal = (Double) in.readObject();
 
         try (Connection conn = DatabaseConnection.getConnection()) {
-            // Szukamy ID studenta
+            // Znajdź studenta
             String sqlS = "SELECT id FROM uzytkownicy WHERE login=? AND typ_uzytkownika='student'";
             PreparedStatement pstS = conn.prepareStatement(sqlS);
             pstS.setString(1, studentLogin);
@@ -394,12 +416,12 @@ public class ClientHandler implements Runnable {
                 out.flush();
                 return;
             }
-            int studentId = rsS.getInt("id");
+            int studId = rsS.getInt("id");
 
-            // Sprawdź, czy student nie ma już 6 ocen
+            // Sprawdź liczbę ocen
             String sqlC = "SELECT COUNT(*) FROM oceny WHERE id_studenta=? AND id_przedmiotu=?";
             PreparedStatement pstC = conn.prepareStatement(sqlC);
-            pstC.setInt(1, studentId);
+            pstC.setInt(1, studId);
             pstC.setInt(2, subjectId);
             ResultSet rsC = pstC.executeQuery();
             if (rsC.next()) {
@@ -411,10 +433,10 @@ public class ClientHandler implements Runnable {
                 }
             }
 
-            // Dodaj ocenę (bez opisu)
-            String sqlI = "INSERT INTO oceny (id_studenta, id_przedmiotu, ocena) VALUES (?, ?, ?)";
+            // Dodaj ocenę
+            String sqlI = "INSERT INTO oceny (id_studenta, id_przedmiotu, ocena) VALUES (?,?,?)";
             PreparedStatement pstI = conn.prepareStatement(sqlI);
-            pstI.setInt(1, studentId);
+            pstI.setInt(1, studId);
             pstI.setInt(2, subjectId);
             pstI.setInt(3, (int) gradeVal);
             pstI.executeUpdate();
@@ -428,10 +450,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // ======================== EDIT GRADE BY ID =========================
-    /**
-     * Edytuje ocenę i opis, wyszukując w tabeli oceny po id (klucz główny).
-     */
+    // ========================= 6) handleEditGradeAndDescriptionById =========================
     private void handleEditGradeAndDescriptionById(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         int gradeId = in.readInt();
@@ -446,7 +465,7 @@ public class ClientHandler implements Runnable {
             pst.setInt(3, gradeId);
 
             int rows = pst.executeUpdate();
-            out.writeObject(rows>0);
+            out.writeObject(rows > 0);
             out.flush();
         } catch (SQLException e) {
             logger.error("Błąd w handleEditGradeAndDescriptionById:", e);
@@ -455,16 +474,18 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // ======================== DELETE GRADE BY ID =========================
+    // ========================= 7) handleDeleteGradeById =========================
     private void handleDeleteGradeById(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         int gradeId = in.readInt();
+
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "DELETE FROM oceny WHERE id=? LIMIT 1";
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setInt(1, gradeId);
             int rows = pst.executeUpdate();
-            out.writeObject(rows>0);
+
+            out.writeObject(rows > 0);
             out.flush();
         } catch (SQLException e) {
             logger.error("Błąd w handleDeleteGradeById:", e);
@@ -473,10 +494,7 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // ======================== GET USER DETAILS =========================
-    /**
-     * Zwraca [imie, nazwisko, miejsce_zamieszkania, telefon, pesel, album_nr].
-     */
+    // ========================= 8) handleGetUserDetails, updateUserDetails, deleteUser etc. =========================
     private void handleGetUserDetails(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         String login = (String) in.readObject();
@@ -512,10 +530,6 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    // ======================== UPDATE USER DETAILS =========================
-    /**
-     * Edycja [imie, nazwisko, miejsce_zamieszkania, telefon, pesel] użytkownika (po loginie).
-     */
     private void handleUpdateUserDetails(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         String login = (String) in.readObject();
@@ -542,16 +556,15 @@ public class ClientHandler implements Runnable {
             pst.setString(6, login);
 
             int rows = pst.executeUpdate();
-            out.writeObject(rows>0);
+            out.writeObject(rows > 0);
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleUpdateUserDetails:", e);
+            logger.error("Błąd handleUpdateUserDetails:", e);
             out.writeObject(false);
             out.flush();
         }
     }
 
-    // ======================== DELETE USER =========================
     private void handleDeleteUser(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         String user = (String) in.readObject();
@@ -560,16 +573,16 @@ public class ClientHandler implements Runnable {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setString(1, user);
             int rows = pst.executeUpdate();
-            out.writeObject(rows>0);
+            out.writeObject(rows > 0);
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleDeleteUser:", e);
+            logger.error("Błąd handleDeleteUser:", e);
             out.writeObject(false);
             out.flush();
         }
     }
 
-    // ======================== GET STUDENT USERS =========================
+    // ========================= 9) handleGetStudentUsers, handleGetTeacherUsers =========================
     private void handleGetStudentUsers(ObjectOutputStream out) throws IOException {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "SELECT login, haslo FROM uzytkownicy WHERE typ_uzytkownika='student'";
@@ -583,13 +596,12 @@ public class ClientHandler implements Runnable {
             out.writeObject(list);
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleGetStudentUsers:", e);
+            logger.error("Błąd handleGetStudentUsers:", e);
             out.writeObject(null);
             out.flush();
         }
     }
 
-    // ======================== GET TEACHER USERS =========================
     private void handleGetTeacherUsers(ObjectOutputStream out) throws IOException {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = """
@@ -605,20 +617,20 @@ public class ClientHandler implements Runnable {
             while (rs.next()) {
                 String login = rs.getString("login");
                 String haslo = rs.getString("haslo");
-                String subj  = rs.getString("nazwa_przedmiotu");
-                if (subj==null) subj="Brak";
+                String subj = rs.getString("nazwa_przedmiotu");
+                if (subj == null) subj = "Brak";
                 list.add(new String[]{ login, haslo, subj });
             }
             out.writeObject(list);
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleGetTeacherUsers:", e);
+            logger.error("Błąd handleGetTeacherUsers:", e);
             out.writeObject(null);
             out.flush();
         }
     }
 
-    // ======================== GET SUBJECTS, GET SUBJECT ID, GET SUBJECT NAME =========================
+    // ========================= 10) handleGetSubjects, handleGetSubjectId, handleGetSubjectName =========================
     private void handleGetSubjects(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         try (Connection conn = DatabaseConnection.getConnection()) {
@@ -633,7 +645,7 @@ public class ClientHandler implements Runnable {
             out.writeObject(subjs);
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleGetSubjects:", e);
+            logger.error("Błąd handleGetSubjects:", e);
             out.writeObject(null);
             out.flush();
         }
@@ -654,7 +666,7 @@ public class ClientHandler implements Runnable {
             }
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleGetSubjectId:", e);
+            logger.error("Błąd handleGetSubjectId:", e);
             out.writeObject(null);
             out.flush();
         }
@@ -675,13 +687,13 @@ public class ClientHandler implements Runnable {
             }
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleGetSubjectName:", e);
+            logger.error("Błąd handleGetSubjectName:", e);
             out.writeObject(null);
             out.flush();
         }
     }
 
-    // ======================== UPDATE USER PASSWORD =========================
+    // ========================= 11) handleUpdateUserPassword =========================
     private void handleUpdateUserPassword(ObjectInputStream in, ObjectOutputStream out)
             throws IOException, ClassNotFoundException {
         String username = (String) in.readObject();
@@ -692,18 +704,18 @@ public class ClientHandler implements Runnable {
             PreparedStatement pst = conn.prepareStatement(sql);
             pst.setString(1, newPass);
             pst.setString(2, username);
-
             int rows = pst.executeUpdate();
-            out.writeObject(rows>0);
+
+            out.writeObject(rows > 0);
             out.flush();
         } catch (SQLException e) {
-            logger.error("Błąd w handleUpdateUserPassword:", e);
+            logger.error("Błąd handleUpdateUserPassword:", e);
             out.writeObject(false);
             out.flush();
         }
     }
 
-    // ======================== authenticateUser =========================
+    // ========================= 12) authenticateUser (pomocnicza) =========================
     private User authenticateUser(String username, String password) {
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = """
@@ -718,9 +730,7 @@ public class ClientHandler implements Runnable {
             if (rs.next()) {
                 int uid = rs.getInt("id");
                 String userType = rs.getString("typ_uzytkownika");
-                Integer sid = (rs.getObject("id_przedmiotu") != null)
-                        ? rs.getInt("id_przedmiotu")
-                        : null;
+                Integer sid = (rs.getObject("id_przedmiotu") != null) ? rs.getInt("id_przedmiotu") : null;
                 return new User(uid, username, userType, sid);
             }
         } catch (SQLException e) {
