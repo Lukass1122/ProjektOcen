@@ -1,148 +1,213 @@
 package klient;
 
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.io.*;
+import java.io.IOException;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+/**
+ * Formularz rejestracji z polami:
+ *  login, password, userType,
+ *  imie, nazwisko, miejsce, telefon, pesel,
+ *  subject (dla nauczyciela).
+ */
 public class RegisterFrame extends JFrame {
     private static final Logger logger = LogManager.getLogger(RegisterFrame.class);
 
     private Client client;
+
     private JTextField usernameField;
     private JPasswordField passwordField;
-    private JComboBox<String> userTypeComboBox;
-    private JComboBox<String> subjectComboBox;
-    private JButton registerButton;
+    private JComboBox<String> userTypeCombo;
+    private JComboBox<String> subjectCombo;
+
+    private JTextField imieField;
+    private JTextField nazwiskoField;
+    private JTextField miejsceField;
+    private JTextField telefonField;
+    private JTextField peselField;
 
     public RegisterFrame(Client client) {
         this.client = client;
         setTitle("GradeBook - Rejestracja");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setSize(640, 720);
+        setSize(520, 640);
         setLocationRelativeTo(null);
+
         initComponents();
+        populateSubjects(); // pobieramy listę przedmiotów
         setVisible(true);
     }
 
     private void initComponents() {
         JPanel panel = new JPanel(new GridBagLayout());
-        panel.setBorder(new EmptyBorder(20, 20, 20, 20));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
         panel.setBackground(Color.WHITE);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(10, 10, 10, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Username
-        gbc.gridx = 0;
-        gbc.gridy = 0;
+        // 1) Login
+        gbc.gridx = 0; gbc.gridy = 0;
         panel.add(new JLabel("Login:"), gbc);
-
-        gbc.gridx = 1;
         usernameField = new JTextField();
+        gbc.gridx = 1;
         panel.add(usernameField, gbc);
 
-        // Password
-        gbc.gridx = 0;
-        gbc.gridy = 1;
+        // 2) Hasło
+        gbc.gridx = 0; gbc.gridy = 1;
         panel.add(new JLabel("Hasło:"), gbc);
-
-        gbc.gridx = 1;
         passwordField = new JPasswordField();
+        gbc.gridx = 1;
         panel.add(passwordField, gbc);
 
-        // User Type
-        gbc.gridx = 0;
-        gbc.gridy = 2;
+        // 3) Typ usera
+        gbc.gridx = 0; gbc.gridy = 2;
         panel.add(new JLabel("Typ użytkownika:"), gbc);
-
+        userTypeCombo = new JComboBox<>(new String[]{"student", "nauczyciel"});
         gbc.gridx = 1;
-        userTypeComboBox = new JComboBox<>(new String[]{"student", "nauczyciel"});
-        panel.add(userTypeComboBox, gbc);
+        panel.add(userTypeCombo, gbc);
 
-        // Subject (only for teacher)
-        gbc.gridx = 0;
-        gbc.gridy = 3;
-        panel.add(new JLabel("Przedmiot:"), gbc);
-
+        // 4) Imię
+        gbc.gridx = 0; gbc.gridy = 3;
+        panel.add(new JLabel("Imię:"), gbc);
+        imieField = new JTextField();
         gbc.gridx = 1;
-        subjectComboBox = new JComboBox<>();
-        populateSubjects();
-        subjectComboBox.setEnabled(false); // Disabled by default
-        panel.add(subjectComboBox, gbc);
+        panel.add(imieField, gbc);
 
-        // Listener to enable subject selection for teacher
-        userTypeComboBox.addActionListener((ActionEvent e) -> {
-            String selectedType = (String) userTypeComboBox.getSelectedItem();
-            if ("nauczyciel".equals(selectedType)) {
-                subjectComboBox.setEnabled(true);
+        // 5) Nazwisko
+        gbc.gridx = 0; gbc.gridy = 4;
+        panel.add(new JLabel("Nazwisko:"), gbc);
+        nazwiskoField = new JTextField();
+        gbc.gridx = 1;
+        panel.add(nazwiskoField, gbc);
+
+        // 6) Miejsce zam.
+        gbc.gridx = 0; gbc.gridy = 5;
+        panel.add(new JLabel("Miejsce zam.:"), gbc);
+        miejsceField = new JTextField();
+        gbc.gridx = 1;
+        panel.add(miejsceField, gbc);
+
+        // 7) Telefon
+        gbc.gridx = 0; gbc.gridy = 6;
+        panel.add(new JLabel("Telefon:"), gbc);
+        telefonField = new JTextField();
+        gbc.gridx = 1;
+        panel.add(telefonField, gbc);
+
+        // 8) Pesel
+        gbc.gridx = 0; gbc.gridy = 7;
+        panel.add(new JLabel("PESEL:"), gbc);
+        peselField = new JTextField();
+        gbc.gridx = 1;
+        panel.add(peselField, gbc);
+
+        // Przedmiot (dla nauczyciela)
+        gbc.gridx = 0; gbc.gridy = 8;
+        panel.add(new JLabel("Przedmiot (jeśli nauczyciel):"), gbc);
+        subjectCombo = new JComboBox<>();
+        subjectCombo.setEnabled(true);
+        gbc.gridx = 1;
+        panel.add(subjectCombo, gbc);
+
+        // Gdy userType = "student", subjectCombo jest ignorowany
+        userTypeCombo.addActionListener(e -> {
+            String sel = (String) userTypeCombo.getSelectedItem();
+            if ("nauczyciel".equals(sel)) {
+                subjectCombo.setEnabled(true);
             } else {
-                subjectComboBox.setEnabled(false);
+                subjectCombo.setEnabled(false);
             }
         });
 
-        // Register Button
-        gbc.gridx = 0;
-        gbc.gridy = 4;
-        gbc.gridwidth = 2;
-        registerButton = new JButton("Zarejestruj się");
-        registerButton.addActionListener((ActionEvent e) -> register());
-        panel.add(registerButton, gbc);
+        // Przycisk "Zarejestruj"
+        gbc.gridx = 0; gbc.gridy = 9; gbc.gridwidth = 2;
+        JButton registerBtn = new JButton("Zarejestruj");
+        registerBtn.addActionListener(this::onRegister);
+        panel.add(registerBtn, gbc);
 
         add(panel);
     }
 
+    // Pobieramy listę przedmiotów z serwera
     private void populateSubjects() {
         try {
             List<String> subjects = client.getSubjects();
-            for (String subject : subjects) {
-                subjectComboBox.addItem(subject);
+            if (subjects != null) {
+                for (String s : subjects) {
+                    subjectCombo.addItem(s);
+                }
             }
         } catch (IOException | ClassNotFoundException e) {
-            logger.error("Błąd podczas pobierania przedmiotów: ", e);
-            JOptionPane.showMessageDialog(this, "Nie udało się pobrać listy przedmiotów.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            logger.error("Błąd pobierania listy przedmiotów:", e);
+            JOptionPane.showMessageDialog(this,
+                    "Nie udało się pobrać listy przedmiotów.",
+                    "Błąd", JOptionPane.ERROR_MESSAGE);
         }
     }
 
-    private void register() {
+    private void onRegister(ActionEvent e) {
         String username = usernameField.getText().trim();
         String password = new String(passwordField.getPassword());
-        String userType = (String) userTypeComboBox.getSelectedItem();
-        Integer subjectId = null;
+        String userType = (String) userTypeCombo.getSelectedItem();
 
+        String imie      = imieField.getText().trim();
+        String nazwisko  = nazwiskoField.getText().trim();
+        String miejsce   = miejsceField.getText().trim();
+        String telefon   = telefonField.getText().trim();
+        String pesel     = peselField.getText().trim();
+
+        Integer subjId = null;
         if ("nauczyciel".equals(userType)) {
-            String selectedSubject = (String) subjectComboBox.getSelectedItem();
-            try {
-                subjectId = client.getSubjectIdByName(selectedSubject);
-            } catch (IOException | ClassNotFoundException e) {
-                logger.error("Błąd podczas pobierania id przedmiotu: ", e);
-                JOptionPane.showMessageDialog(this, "Błąd podczas pobierania id przedmiotu.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                return;
+            String selSubj = (String) subjectCombo.getSelectedItem();
+            if (selSubj != null) {
+                try {
+                    subjId = client.getSubjectIdByName(selSubj);
+                } catch (Exception ex2) {
+                    logger.error("Błąd getSubjectIdByName:", ex2);
+                }
             }
         }
 
-        if (username.isEmpty() || password.isEmpty() || ("nauczyciel".equals(userType) && subjectId == null)) {
-            JOptionPane.showMessageDialog(this, "Proszę wypełnić wszystkie pola.", "Błąd", JOptionPane.ERROR_MESSAGE);
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Login i hasło nie mogą być puste.",
+                    "Błąd", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
         try {
-            boolean success = client.registerUser(username, password, userType, subjectId);
+            boolean success = client.registerUser(
+                    username,
+                    password,
+                    userType,
+                    imie,
+                    nazwisko,
+                    miejsce,
+                    telefon,
+                    pesel,
+                    subjId
+            );
             if (success) {
-                logger.info("Użytkownik zarejestrowany: " + username + " jako " + userType);
-                JOptionPane.showMessageDialog(this, "Rejestracja zakończona sukcesem.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this,
+                        "Rejestracja zakończona sukcesem!",
+                        "Info", JOptionPane.INFORMATION_MESSAGE);
                 dispose();
             } else {
-                JOptionPane.showMessageDialog(this, "Rejestracja nieudana. Login może być już zajęty.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this,
+                        "Nie udało się zarejestrować (login może być zajęty).",
+                        "Błąd", JOptionPane.ERROR_MESSAGE);
             }
-        } catch (IOException | ClassNotFoundException e) {
-            logger.error("Błąd podczas rejestracji: ", e);
-            JOptionPane.showMessageDialog(this, "Błąd podczas rejestracji.", "Błąd", JOptionPane.ERROR_MESSAGE);
+        } catch (IOException | ClassNotFoundException ex) {
+            logger.error("Błąd rejestracji:", ex);
+            JOptionPane.showMessageDialog(this,
+                    "Błąd podczas rejestracji: " + ex.getMessage(),
+                    "Błąd", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

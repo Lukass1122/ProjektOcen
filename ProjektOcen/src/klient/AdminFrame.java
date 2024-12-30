@@ -1,240 +1,115 @@
 package klient;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.io.IOException;
 import java.util.List;
-import java.util.ArrayList;
 
+/**
+ * Panel Administratora:
+ *  - Tabela [login, haslo, typ].
+ *  - Dwuklik w kol.0 => UserInfoDialog(readOnly=false) => edycja danych usera.
+ */
 public class AdminFrame extends JFrame {
+    private static final Logger logger = LogManager.getLogger(AdminFrame.class);
+
     private Client client;
+    private JTable userTable;
+    private DefaultTableModel tableModel;
 
     public AdminFrame(Client client) {
         this.client = client;
-
         setTitle("Panel Administratora");
         setSize(800, 600);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        JTabbedPane tabbedPane = new JTabbedPane();
-
-        tabbedPane.add("Studenci", createStudentTable());
-        tabbedPane.add("Nauczyciele", createTeacherTable());
-
-        add(tabbedPane, BorderLayout.CENTER);
-
-        // Dolny pasek z przyciskami
-        JButton editPasswordButton = new JButton("Edytuj hasło użytkownika");
-        editPasswordButton.addActionListener(e -> openEditPasswordDialog());
-
-        JButton logoutButton = new JButton("Wyloguj się");
-        logoutButton.addActionListener(e -> logout());
-
-        JButton deleteUserButton = new JButton("Usuń użytkownika");
-        deleteUserButton.addActionListener(e -> openDeleteUserDialog());
-
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.add(editPasswordButton);
-        buttonPanel.add(deleteUserButton);
-        buttonPanel.add(logoutButton);
-        add(buttonPanel, BorderLayout.SOUTH);
-
+        initComponents();
+        loadUsers();
         setVisible(true);
     }
 
-    private JScrollPane createStudentTable() {
-        String[] columns = {"Login", "Hasło"};
-        DefaultTableModel model = new DefaultTableModel(columns, 0);
-
-        try {
-            List<String[]> students = client.getStudentUsers();
-            for (String[] student : students) {
-                model.addRow(student);
+    private void initComponents() {
+        String[] cols = {"Login", "Hasło", "Typ"};
+        tableModel = new DefaultTableModel(cols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
             }
-        } catch (IOException | ClassNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania danych o studentach.", "Błąd", JOptionPane.ERROR_MESSAGE);
-        }
-
-        JTable table = new JTable(model);
-        return new JScrollPane(table);
-    }
-
-    private JScrollPane createTeacherTable() {
-        String[] columns = {"Login", "Hasło", "Przedmiot"};
-        DefaultTableModel model = new DefaultTableModel(columns, 0);
-
-        try {
-            List<String[]> teachers = client.getTeacherUsers();
-            for (String[] teacher : teachers) {
-                model.addRow(teacher); // Każdy wiersz zawiera login, hasło i nazwę przedmiotu
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania danych o nauczycielach.", "Błąd", JOptionPane.ERROR_MESSAGE);
-        }
-
-        JTable table = new JTable(model);
-        return new JScrollPane(table);
-    }
-
-    private void openEditPasswordDialog() {
-        String selectedTab = ((JTabbedPane) getContentPane().getComponent(0)).getTitleAt(((JTabbedPane) getContentPane().getComponent(0)).getSelectedIndex());
-
-        List<String[]> users = new ArrayList<>();
-        try {
-            if ("Studenci".equals(selectedTab)) {
-                users = client.getStudentUsers(); // Pobierz tylko studentów
-            } else if ("Nauczyciele".equals(selectedTab)) {
-                users = client.getTeacherUsers(); // Pobierz tylko nauczycieli
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania użytkowników.", "Błąd", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // Przygotowanie listy użytkowników
-        String[] userOptions = users.stream()
-                .map(user -> user[0]) // Wybieramy login użytkownika
-                .toArray(String[]::new);
-
-        // Wyświetlenie dialogu wyboru użytkownika
-        String selectedUser = (String) JOptionPane.showInputDialog(
-                this,
-                "Wybierz użytkownika do edycji hasła:",
-                "Edycja hasła",
-                JOptionPane.PLAIN_MESSAGE,
-                null,
-                userOptions,
-                userOptions.length > 0 ? userOptions[0] : null
-        );
-
-        if (selectedUser != null) {
-            openPasswordEditor(selectedUser);
-        }
-    }
-
-
-    private void openPasswordEditor(String username) {
-        JTextField passwordField = new JTextField();
-
-        Object[] message = {
-                "Nowe hasło dla użytkownika: " + username,
-                passwordField
         };
+        userTable = new JTable(tableModel);
 
-        int option = JOptionPane.showConfirmDialog(
-                this,
-                message,
-                "Edycja hasła",
-                JOptionPane.OK_CANCEL_OPTION
-        );
-
-        if (option == JOptionPane.OK_OPTION) {
-            String newPassword = passwordField.getText().trim();
-            if (newPassword.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Hasło nie może być puste.", "Błąd", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-            try {
-                boolean success = client.updateUserPassword(username, newPassword);
-                if (success) {
-                    JOptionPane.showMessageDialog(this, "Hasło zostało zaktualizowane.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
-                    refreshTable(); // Odśwież widok tabeli
-                } else {
-                    JOptionPane.showMessageDialog(this, "Nie udało się zaktualizować hasła.", "Błąd", JOptionPane.ERROR_MESSAGE);
+        // Dwuklik => kol.0 => UserInfoDialog(readOnly=false)
+        userTable.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount()==2 && SwingUtilities.isLeftMouseButton(e)) {
+                    int row = userTable.getSelectedRow();
+                    int col = userTable.getSelectedColumn();
+                    if (row >= 0 && col==0) {
+                        String login = (String) tableModel.getValueAt(row, 0);
+                        if (login!=null) {
+                            // Admin => readOnly=false => może edytować
+                            new UserInfoDialog(AdminFrame.this, client, login, false);
+                        }
+                    }
                 }
-            } catch (IOException | ClassNotFoundException e) {
-                JOptionPane.showMessageDialog(this, "Błąd podczas aktualizacji hasła.", "Błąd", JOptionPane.ERROR_MESSAGE);
             }
-        }
+        });
+
+        JScrollPane scroll = new JScrollPane(userTable);
+        add(scroll, BorderLayout.CENTER);
+
+        JPanel bottomPanel = new JPanel();
+        JButton logoutBtn = new JButton("Wyloguj");
+        logoutBtn.addActionListener(e -> logout());
+        bottomPanel.add(logoutBtn);
+
+        add(bottomPanel, BorderLayout.SOUTH);
     }
 
-    private void refreshTable() {
-        String selectedTab = ((JTabbedPane) getContentPane().getComponent(0)).getTitleAt(((JTabbedPane) getContentPane().getComponent(0)).getSelectedIndex());
-
-        if ("Studenci".equals(selectedTab)) {
-            JScrollPane studentTable = createStudentTable();
-            JTabbedPane tabbedPane = (JTabbedPane) getContentPane().getComponent(0);
-            tabbedPane.setComponentAt(0, studentTable); // Odśwież pierwszą zakładkę
-        } else if ("Nauczyciele".equals(selectedTab)) {
-            JScrollPane teacherTable = createTeacherTable();
-            JTabbedPane tabbedPane = (JTabbedPane) getContentPane().getComponent(0);
-            tabbedPane.setComponentAt(1, teacherTable); // Odśwież drugą zakładkę
-        }
-    }
-
-    private void openDeleteUserDialog() {
-        String selectedTab = ((JTabbedPane) getContentPane().getComponent(0)).getTitleAt(((JTabbedPane) getContentPane().getComponent(0)).getSelectedIndex());
-
-        List<String[]> users = new ArrayList<>();
+    private void loadUsers() {
+        tableModel.setRowCount(0);
         try {
-            if ("Studenci".equals(selectedTab)) {
-                users = client.getStudentUsers(); // Pobierz tylko studentów
-            } else if ("Nauczyciele".equals(selectedTab)) {
-                users = client.getTeacherUsers(); // Pobierz tylko nauczycieli
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            JOptionPane.showMessageDialog(this, "Błąd podczas pobierania użytkowników.", "Błąd", JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-
-        // Przygotowanie listy użytkowników
-        String[] userOptions = users.stream()
-                .map(user -> user[0]) // Wybieramy login użytkownika
-                .toArray(String[]::new);
-
-        // Wyświetlenie dialogu wyboru użytkownika
-        String selectedUser = (String) JOptionPane.showInputDialog(
-                this,
-                "Wybierz użytkownika do usunięcia:",
-                "Usuwanie użytkownika",
-                JOptionPane.PLAIN_MESSAGE,
-                null,
-                userOptions,
-                userOptions.length > 0 ? userOptions[0] : null
-        );
-
-        if (selectedUser != null) {
-            confirmAndDeleteUser(selectedUser);
-        }
-    }
-
-    private void confirmAndDeleteUser(String username) {
-        int confirm = JOptionPane.showConfirmDialog(
-                this,
-                "Czy na pewno chcesz usunąć użytkownika: " + username + "?",
-                "Potwierdzenie usunięcia",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (confirm == JOptionPane.YES_OPTION) {
-            try {
-                boolean success = client.deleteUser(username);
-                if (success) {
-                    JOptionPane.showMessageDialog(this, "Użytkownik został usunięty.", "Sukces", JOptionPane.INFORMATION_MESSAGE);
-                    refreshTable(); // Odśwież widok tabeli
-                } else {
-                    JOptionPane.showMessageDialog(this, "Nie udało się usunąć użytkownika.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            // Studenci
+            List<String[]> students = client.getStudentUsers();
+            if (students != null) {
+                for (String[] s : students) {
+                    tableModel.addRow(new Object[]{ s[0], s[1], "student" });
                 }
-            } catch (IOException | ClassNotFoundException e) {
-                JOptionPane.showMessageDialog(this, "Błąd podczas usuwania użytkownika.", "Błąd", JOptionPane.ERROR_MESSAGE);
             }
+            // Nauczyciele
+            List<String[]> teachers = client.getTeacherUsers();
+            if (teachers != null) {
+                for (String[] t : teachers) {
+                    // t[0] = login, t[1] = haslo, t[2] = nazwa_przedmiotu
+                    tableModel.addRow(new Object[]{ t[0], t[1], "nauczyciel" });
+                }
+            }
+            // Ewentualnie admin:
+            //   => if you want to add admin to table, musisz mieć metodę w serwerze etc.
+
+        } catch (IOException | ClassNotFoundException ex) {
+            logger.error("Błąd pobierania userów:", ex);
+            JOptionPane.showMessageDialog(this,
+                    "Błąd podczas pobierania listy użytkowników.",
+                    "Błąd", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     private void logout() {
-        int confirm = JOptionPane.showConfirmDialog(
-                this,
-                "Czy na pewno chcesz się wylogować?",
-                "Wylogowanie",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (confirm == JOptionPane.YES_OPTION) {
-            dispose(); // Zamknięcie bieżącego okna
-            new LoginFrame(); // Powrót do ekranu logowania
+        try {
+            client.close();
+        } catch (IOException ex) {
+            logger.error("Błąd zamykania:", ex);
         }
+        dispose();
+        new LoginFrame();
     }
 }
