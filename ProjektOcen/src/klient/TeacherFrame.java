@@ -280,7 +280,7 @@ public class TeacherFrame extends JFrame {
         String studentLogin = (String) tableModel.getValueAt(row, 0);
 
         JTextField gradeField = new JTextField();
-        JTextField descField  = new JTextField();
+        JTextField descField = new JTextField();
 
         Object[] msg = {
                 "Wartość oceny (1-6):", gradeField,
@@ -306,7 +306,7 @@ public class TeacherFrame extends JFrame {
                     JOptionPane.showMessageDialog(this, "Dodanie oceny nie powiodło się.", "Błąd", JOptionPane.ERROR_MESSAGE);
                 } else {
                     JOptionPane.showMessageDialog(this, "Ocena dodana.", "OK", JOptionPane.INFORMATION_MESSAGE);
-                    loadGrades();
+                    loadGrades(); // Odświeżenie tabeli po dodaniu
                 }
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Wpisz liczbę 1..6.", "Błąd", JOptionPane.ERROR_MESSAGE);
@@ -316,6 +316,7 @@ public class TeacherFrame extends JFrame {
             }
         }
     }
+
 
     // Prawy klik => usunięcie oceny
     private void deleteGrade(int row, int col) {
