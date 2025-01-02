@@ -11,15 +11,15 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.IOException;
+import java.util.List;
 
 /**
- * Panel Nauczyciela - finalny:
- *  - Odbiera wiersze 19 kolumn: [ studentLogin, grade1, desc1, id1, grade2, desc2, id2, ..., grade6, desc6, id6 ].
- *  - W tabeli wyświetla 7 kolumn: [Student, G1, G2, G3, G4, G5, G6].
- *  - Tablice descriptions[row][6] i gradeIds[row][6] do trzymania opisów i ID.
- *  - Dwuklik => edytujemy ocenę + opis (editGradeAndDescriptionById).
- *  - Prawy klik => menu "Usuń ocenę" => deleteGradeById( gradeIds[row][col-1] ).
- *  - Dwuklik w kol.0 => UserInfoDialog(readOnly=false) => edycja danych studenta.
+ * Panel Nauczyciela:
+ * - Wyświetla wszystkich studentów wraz z ocenami.
+ * - Dwuklik na ocenie umożliwia jej edycję.
+ * - Dwuklik na pustym polu umożliwia dodanie nowej oceny.
+ * - Prawy klik na ocenie umożliwia jej usunięcie.
+ * - Dwuklik na nazwie studenta otwiera okno dialogowe z danymi studenta.
  */
 public class TeacherFrame extends JFrame {
     private static final Logger logger = LogManager.getLogger(TeacherFrame.class);
@@ -33,7 +33,7 @@ public class TeacherFrame extends JFrame {
     private JTable gradesTable;
     private DefaultTableModel tableModel;
 
-    // Tablice do opisów i ID: descriptions[row][6], gradeIds[row][6]
+    // Tablice do opisów i ID: descriptions[row][6] i gradeIds[row][6]
     private String[][] descriptions;
     private int[][] gradeIds;
 
@@ -94,41 +94,24 @@ public class TeacherFrame extends JFrame {
                             String studentLogin = (String) tableModel.getValueAt(row, 0);
                             if (studentLogin != null) {
                                 new UserInfoDialog(TeacherFrame.this, client, studentLogin, false);
+                                loadGrades(); // Reload after editing
                             }
                         } else {
-                            // Dwuklik w ocenę => edycja
-                            openEditGradeDialog(row, col);
+                            int gradeId = gradeIds[row][col - 1];
+                            if (gradeId != 0) {
+                                // Dwuklik w ocenę => edycja
+                                openEditGradeDialog(row, col);
+                            } else {
+                                // Dwuklik na pustym polu => dodanie nowej oceny
+                                openAddGradeDialog(row, col);
+                            }
                         }
                     }
                     // Prawy przycisk => menu kontekstowe "Usuń ocenę"
-                    if (SwingUtilities.isRightMouseButton(e)) {
+                    if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
                         gradesTable.setRowSelectionInterval(row, row);
                         gradesTable.setColumnSelectionInterval(col, col);
-                        showPopup(e, row, col);
-                    }
-                }
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
-                if (SwingUtilities.isRightMouseButton(e)) {
-                    int row = gradesTable.rowAtPoint(e.getPoint());
-                    int col = gradesTable.columnAtPoint(e.getPoint());
-                    if (row >= 0 && col >= 0) {
-                        gradesTable.setRowSelectionInterval(row, row);
-                        gradesTable.setColumnSelectionInterval(col, col);
-                        showPopup(e, row, col);
-                    }
-                }
-            }
-
-            @Override
-            public void mouseReleased(MouseEvent e) {
-                if (SwingUtilities.isRightMouseButton(e)) {
-                    int row = gradesTable.rowAtPoint(e.getPoint());
-                    int col = gradesTable.columnAtPoint(e.getPoint());
-                    if (row >= 0 && col >= 0) {
-                        showPopup(e, row, col);
+                        showContextMenu(e, row, col);
                     }
                 }
             }
@@ -156,52 +139,62 @@ public class TeacherFrame extends JFrame {
         add(bottom, BorderLayout.SOUTH);
     }
 
-    private void showPopup(MouseEvent e, int row, int col) {
-        if (e.isPopupTrigger()) {
-            popupMenu.show(e.getComponent(), e.getX(), e.getY());
-        }
-    }
-
-    // Pobranie ocen z serwera:
-    // Otrzymujemy [ studentLogin, grade1, desc1, id1, grade2, desc2, id2, ..., grade6, desc6, id6 ] => 19 kolumn.
     private void loadGrades() {
         try {
+            // Otrzymujemy tablicę 19 kolumn: [studentLogin, grade1, desc1, id1, ..., grade6, desc6, id6]
             Object[][] data = client.getTeacherGrades(teacherId, (subjectId == null ? 0 : subjectId));
-            // data[i][0] = student
-            // potem co 3 elementy: [gradeVal, desc, id]
-            // => 19 kolumn
             tableModel.setRowCount(0);
 
-            if (data == null) {
-                logger.warn("getTeacherGrades zwróciło null");
-                return;
-            }
             // Inicjujemy tablice descriptions i gradeIds
             descriptions = new String[data.length][6];
             gradeIds     = new int[data.length][6];
 
             for (int i = 0; i < data.length; i++) {
                 Object[] row = data[i];
-                // W tabeli chcemy 7 kolumn: [Student, G1, G2, G3, G4, G5, G6]
-                // row[0] => student
-                Object[] tableRow = new Object[7];
-                tableRow[0] = row[0]; // student
+                // [0] = studentLogin
+                // [1..3] = grade1, desc1, id1
+                // [4..6] = grade2, desc2, id2
+                // ...
+                // => 19 elementów  => 1 + 6*3 = 19
 
-                int idxData = 1;  // w data
-                int idxTab  = 1;  // w tableRow
+                if (row.length < 19) {
+                    logger.warn("Wiersz ma mniej niż 19 kolumn: " + row.length);
+                    continue;
+                }
+
+                // Tabela: [Student, G1, G2, G3, G4, G5, G6]
+                Object[] tableRow = new Object[7];
+                tableRow[0] = row[0]; // studentLogin
+
+                int idxData = 1;
+                int idxTab  = 1;
                 for (int g = 0; g < 6; g++) {
                     if (idxData + 2 < row.length) {
                         // row[idxData] = grade, row[idxData+1] = desc, row[idxData+2] = id
-                        Object gradeVal = row[idxData];
+                        Object gradeValObj = row[idxData];
                         String desc = (row[idxData + 1] == null) ? "" : row[idxData + 1].toString();
-                        int gId = (int) row[idxData + 2];
+                        Object gradeIdObj = row[idxData + 2];
 
-                        tableRow[idxTab] = gradeVal;
+                        int gradeId;
+                        if (gradeIdObj instanceof Integer) {
+                            gradeId = (Integer) gradeIdObj;
+                        } else {
+                            gradeId = 0;
+                        }
+
+                        int gradeVal;
+                        if (gradeValObj instanceof Integer) {
+                            gradeVal = (Integer) gradeValObj;
+                        } else {
+                            gradeVal = 0;
+                        }
+
+                        tableRow[idxTab] = (gradeVal != 0) ? gradeVal : "";
                         descriptions[i][g] = desc;
-                        gradeIds[i][g] = gId;
+                        gradeIds[i][g] = gradeId;
                     } else {
                         // Uzupełnienie brakujących ocen wartościami domyślnymi
-                        tableRow[idxTab] = 0;
+                        tableRow[idxTab] = "";
                         descriptions[i][g] = "";
                         gradeIds[i][g] = 0;
                     }
@@ -217,21 +210,30 @@ public class TeacherFrame extends JFrame {
         }
     }
 
+    // Implementacja metody showContextMenu
+    private void showContextMenu(MouseEvent e, int row, int col) {
+        if (col == 0) {
+            // Nie pokazuj menu kontekstowego dla kolumny "Student"
+            return;
+        }
+        popupMenu.show(e.getComponent(), e.getX(), e.getY());
+    }
+
     // Dwuklik w ocenę => edycja
     private void openEditGradeDialog(int row, int col) {
         if (col < 1 || col > 6) return;
 
-        Object oldGradeObj = tableModel.getValueAt(row, col);
-        String oldGradeStr = (oldGradeObj == null) ? "" : oldGradeObj.toString();
-        String oldDesc     = descriptions[row][col - 1];
-        int gId            = gradeIds[row][col - 1];
-
-        if (gId == 0) {
+        int gradeId = gradeIds[row][col - 1];
+        if (gradeId == 0) {
             JOptionPane.showMessageDialog(this,
                     "Brak oceny do edycji (id=0).",
                     "Informacja", JOptionPane.INFORMATION_MESSAGE);
             return;
         }
+
+        Object oldGradeObj = tableModel.getValueAt(row, col);
+        String oldGradeStr = (oldGradeObj == null) ? "" : oldGradeObj.toString();
+        String oldDesc     = descriptions[row][col - 1];
 
         JTextField gradeField = new JTextField(oldGradeStr);
         JTextField descField  = new JTextField(oldDesc);
@@ -255,7 +257,7 @@ public class TeacherFrame extends JFrame {
                     return;
                 }
                 // Edycja w serwerze
-                boolean success = client.editGradeAndDescriptionById(gId, newGrade, newDesc);
+                boolean success = client.editGradeAndDescriptionById(gradeId, newGrade, newDesc);
                 if (!success) {
                     JOptionPane.showMessageDialog(this, "Edycja nie powiodła się.", "Błąd", JOptionPane.ERROR_MESSAGE);
                 } else {
@@ -266,6 +268,50 @@ public class TeacherFrame extends JFrame {
                 JOptionPane.showMessageDialog(this, "Wpisz liczbę 1..6.", "Błąd", JOptionPane.ERROR_MESSAGE);
             } catch (IOException | ClassNotFoundException ex) {
                 logger.error("Błąd edycji oceny:", ex);
+                JOptionPane.showMessageDialog(this, "Błąd komunikacji z serwerem.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    // Dwuklik na pustym polu => dodanie nowej oceny
+    private void openAddGradeDialog(int row, int col) {
+        if (col < 1 || col > 6) return;
+
+        String studentLogin = (String) tableModel.getValueAt(row, 0);
+
+        JTextField gradeField = new JTextField();
+        JTextField descField  = new JTextField();
+
+        Object[] msg = {
+                "Wartość oceny (1-6):", gradeField,
+                "Opis oceny:", descField
+        };
+        int opt = JOptionPane.showConfirmDialog(this, msg, "Dodaj nową ocenę", JOptionPane.OK_CANCEL_OPTION);
+        if (opt == JOptionPane.OK_OPTION) {
+            String gradeStr = gradeField.getText().trim();
+            String desc = descField.getText().trim();
+            if (gradeStr.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Ocena pusta.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            try {
+                int grade = Integer.parseInt(gradeStr);
+                if (grade < 1 || grade > 6) {
+                    JOptionPane.showMessageDialog(this, "Ocena 1..6.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                // Dodanie w serwerze
+                boolean success = client.addGrade(studentLogin, subjectId != null ? subjectId : 0, grade, teacherId);
+                if (!success) {
+                    JOptionPane.showMessageDialog(this, "Dodanie oceny nie powiodło się.", "Błąd", JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(this, "Ocena dodana.", "OK", JOptionPane.INFORMATION_MESSAGE);
+                    loadGrades();
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Wpisz liczbę 1..6.", "Błąd", JOptionPane.ERROR_MESSAGE);
+            } catch (IOException | ClassNotFoundException ex) {
+                logger.error("Błąd dodawania oceny:", ex);
                 JOptionPane.showMessageDialog(this, "Błąd komunikacji z serwerem.", "Błąd", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -330,14 +376,15 @@ public class TeacherFrame extends JFrame {
 
             if (column == 0) {
                 setToolTipText(null);
-            } else {
-                // col.1..6 => descriptions[row][col-1]
+            } else if (column >=1 && column <=6) {
                 if (descriptions != null && row < descriptions.length && (column - 1) < descriptions[row].length) {
                     String desc = descriptions[row][column - 1];
                     setToolTipText((desc != null && !desc.isEmpty()) ? desc : null);
                 } else {
                     setToolTipText(null);
                 }
+            } else {
+                setToolTipText(null);
             }
             return this;
         }

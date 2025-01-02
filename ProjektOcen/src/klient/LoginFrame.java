@@ -10,7 +10,7 @@ import java.awt.event.ActionEvent;
 import java.io.IOException;
 
 /**
- * LoginFrame - logowanie usera, przejście do AdminFrame / TeacherFrame / GradesFrame
+ * LoginFrame - logowanie użytkownika, przejście do AdminFrame / TeacherFrame / GradesFrame
  */
 public class LoginFrame extends JFrame {
     private static final Logger logger = LogManager.getLogger(LoginFrame.class);
@@ -67,9 +67,9 @@ public class LoginFrame extends JFrame {
             Client client = new Client("localhost", 12345);
             AuthenticationResponse resp = client.login(login, password);
             if (resp.isSuccess()) {
-                int userId = client.getUserId();
-                Integer subjectId = client.getSubjectId();
                 String userType = resp.getUserType();
+                int userId = resp.getUserId();
+                Integer subjectId = resp.getSubjectId();
                 switch(userType) {
                     case "admin":
                         new AdminFrame(client);
@@ -84,7 +84,7 @@ public class LoginFrame extends JFrame {
                         dispose();
                         break;
                     case "student":
-                        new GradesFrame(login);
+                        new GradesFrame(client, login, userId, subjectId);
                         dispose();
                         break;
                     default:

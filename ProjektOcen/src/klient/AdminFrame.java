@@ -15,6 +15,7 @@ import java.util.List;
  * Panel Administratora:
  *  - Tabela [login, haslo, typ].
  *  - Dwuklik w kol.0 => UserInfoDialog(readOnly=false) => edycja danych usera.
+ *  - Opcja usunięcia użytkownika poprzez menu kontekstowe.
  */
 public class AdminFrame extends JFrame {
     private static final Logger logger = LogManager.getLogger(AdminFrame.class);
@@ -57,7 +58,17 @@ public class AdminFrame extends JFrame {
                         if (login!=null) {
                             // Admin => readOnly=false => może edytować
                             new UserInfoDialog(AdminFrame.this, client, login, false);
+                            loadUsers(); // Reload after editing
                         }
+                    }
+                }
+
+                // Prawy klik => usunięcie użytkownika
+                if (SwingUtilities.isRightMouseButton(e) && e.getClickCount() == 1) {
+                    int row = userTable.rowAtPoint(e.getPoint());
+                    if (row >= 0) {
+                        userTable.setRowSelectionInterval(row, row);
+                        showContextMenu(e, row);
                     }
                 }
             }
@@ -77,14 +88,14 @@ public class AdminFrame extends JFrame {
     private void loadUsers() {
         tableModel.setRowCount(0);
         try {
-            // Studenci
+            // Pobierz listę studentów
             List<String[]> students = client.getStudentUsers();
             if (students != null) {
                 for (String[] s : students) {
                     tableModel.addRow(new Object[]{ s[0], s[1], "student" });
                 }
             }
-            // Nauczyciele
+            // Pobierz listę nauczycieli
             List<String[]> teachers = client.getTeacherUsers();
             if (teachers != null) {
                 for (String[] t : teachers) {
@@ -92,9 +103,8 @@ public class AdminFrame extends JFrame {
                     tableModel.addRow(new Object[]{ t[0], t[1], "nauczyciel" });
                 }
             }
-            // Ewentualnie admin:
-            //   => if you want to add admin to table, musisz mieć metodę w serwerze etc.
-
+            // Dodaj adminów jeśli istnieją (przykład)
+            // Możesz dodać metodę getAdminUsers() w klasie Client jeśli potrzebujesz
         } catch (IOException | ClassNotFoundException ex) {
             logger.error("Błąd pobierania userów:", ex);
             JOptionPane.showMessageDialog(this,
@@ -103,11 +113,51 @@ public class AdminFrame extends JFrame {
         }
     }
 
+    private void showContextMenu(MouseEvent e, int row) {
+        JPopupMenu contextMenu = new JPopupMenu();
+        JMenuItem deleteItem = new JMenuItem("Usuń użytkownika");
+        deleteItem.addActionListener(a -> {
+            String username = (String) tableModel.getValueAt(row, 0);
+            if (username != null && !username.equalsIgnoreCase("admin")) { // Nie usuwać admina
+                int confirm = JOptionPane.showConfirmDialog(this,
+                        "Czy na pewno usunąć użytkownika: " + username + "?",
+                        "Potwierdzenie", JOptionPane.YES_NO_OPTION);
+                if (confirm == JOptionPane.YES_OPTION) {
+                    try {
+                        boolean success = client.deleteUser(username);
+                        if (success) {
+                            JOptionPane.showMessageDialog(this,
+                                    "Użytkownik " + username + " został usunięty.",
+                                    "Sukces", JOptionPane.INFORMATION_MESSAGE);
+                            loadUsers();
+                        } else {
+                            JOptionPane.showMessageDialog(this,
+                                    "Nie udało się usunąć użytkownika: " + username,
+                                    "Błąd", JOptionPane.ERROR_MESSAGE);
+                        }
+                    } catch (IOException | ClassNotFoundException ex) {
+                        logger.error("Błąd usuwania użytkownika:", ex);
+                        JOptionPane.showMessageDialog(this,
+                                "Błąd podczas usuwania użytkownika.",
+                                "Błąd", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "Nie można usunąć tego użytkownika.",
+                        "Informacja", JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
+        contextMenu.add(deleteItem);
+        contextMenu.show(e.getComponent(), e.getX(), e.getY());
+    }
+
     private void logout() {
+        logger.info("Wylogowanie administratora.");
         try {
             client.close();
-        } catch (IOException ex) {
-            logger.error("Błąd zamykania:", ex);
+        } catch (IOException e) {
+            logger.error("Błąd zamykania:", e);
         }
         dispose();
         new LoginFrame();
