@@ -598,22 +598,21 @@ public class ClientHandler implements Runnable {
 
     // ========================= 11) handleGetStudentUsers =========================
     private void handleGetStudentUsers(ObjectOutputStream out) throws IOException {
+        List<String[]> list = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getConnection()) {
             String sql = "SELECT login, haslo FROM uzytkownicy WHERE typ_uzytkownika='student'";
             Statement st = conn.createStatement();
             ResultSet rs = st.executeQuery(sql);
-
-            List<String[]> list = new ArrayList<>();
             while (rs.next()) {
                 list.add(new String[]{ rs.getString("login"), rs.getString("haslo") });
             }
-            out.writeObject(list);
-            out.flush();
         } catch (SQLException e) {
             logger.error("Błąd handleGetStudentUsers:", e);
-            out.writeObject(null);
-            out.flush();
+            // Nie wysyłaj null, wyślij pustą listę, żeby klient nie wyrzucił błędu strumienia
         }
+        out.writeObject(list);
+        out.reset(); // WAŻNE: resetuje stan strumienia, zapobiega keszowaniu obiektów
+        out.flush();
     }
 
     // ========================= 12) handleGetTeacherUsers =========================
@@ -642,6 +641,7 @@ public class ClientHandler implements Runnable {
             logger.error("Błąd handleGetTeacherUsers:", e);
             out.writeObject(null);
             out.flush();
+            out.reset();
         }
     }
 

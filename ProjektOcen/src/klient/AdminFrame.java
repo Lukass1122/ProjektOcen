@@ -88,28 +88,21 @@ public class AdminFrame extends JFrame {
     private void loadUsers() {
         tableModel.setRowCount(0);
         try {
-            // Pobierz listę studentów
+            // Spróbuj pobrać studentów
             List<String[]> students = client.getStudentUsers();
-            if (students != null) {
-                for (String[] s : students) {
-                    tableModel.addRow(new Object[]{ s[0], s[1], "student" });
-                }
+            for (String[] s : students) {
+                tableModel.addRow(new Object[]{ s[0], s[1], "student" });
             }
-            // Pobierz listę nauczycieli
+
+            // Spróbuj pobrać nauczycieli
             List<String[]> teachers = client.getTeacherUsers();
-            if (teachers != null) {
-                for (String[] t : teachers) {
-                    // t[0] = login, t[1] = haslo, t[2] = nazwa_przedmiotu
-                    tableModel.addRow(new Object[]{ t[0], t[1], "nauczyciel" });
-                }
+            for (String[] t : teachers) {
+                tableModel.addRow(new Object[]{ t[0], t[1], "nauczyciel" });
             }
-            // Dodaj adminów jeśli istnieją (przykład)
-            // Możesz dodać metodę getAdminUsers() w klasie Client jeśli potrzebujesz
-        } catch (IOException | ClassNotFoundException ex) {
+        } catch (Exception ex) {
             logger.error("Błąd pobierania userów:", ex);
-            JOptionPane.showMessageDialog(this,
-                    "Błąd podczas pobierania listy użytkowników.",
-                    "Błąd", JOptionPane.ERROR_MESSAGE);
+            // Jeśli wystąpi OptionalDataException, połączenie socketowe jest zazwyczaj do zamknięcia
+            JOptionPane.showMessageDialog(this, "Błąd strumienia danych. Zaloguj się ponownie.");
         }
     }
 
